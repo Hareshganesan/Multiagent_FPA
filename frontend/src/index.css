@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    border-radius: 0 !important;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F3F1EC;
+    color: #0E0E0E;
+    min-height: 100vh;
+  }
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.brutalist-btn {
+  border: 1px solid #0E0E0E;
+  background-color: transparent;
+  color: #0E0E0E;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+
+.brutalist-btn:hover:not(:disabled) {
+  background-color: #0E0E0E;
+  color: #F3F1EC;
+}
+
+.brutalist-btn-solid {
+  border: 1px solid #0E0E0E;
+  background-color: #0E0E0E;
+  color: #F3F1EC;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+
+.brutalist-btn-solid:hover:not(:disabled) {
+  background-color: #D12C1A;
+  border-color: #D12C1A;
+  color: #F3F1EC;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E6E3DC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0E0E0E;
+}

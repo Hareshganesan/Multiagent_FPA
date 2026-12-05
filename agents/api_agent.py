@@ -2,7 +2,13 @@ import os
 from dotenv import load_dotenv
 import logging
 import requests
-from crewai.tools import tool
+try:
+    from crewai.tools import tool
+except ImportError:
+    def tool(*args, **kwargs):
+        def decorator(func):
+            return func
+        return decorator
 import yfinance as yf
 import time
 from datetime import datetime

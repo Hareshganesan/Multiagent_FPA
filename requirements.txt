@@ -1,0 +1,26 @@
+# Core & Market Data
+yfinance
+requests
+feedparser
+beautifulsoup4
+python-dotenv
+pandas
+numpy
+
+# RAG & LLM
+google-generativeai
+sentence-transformers
+faiss-cpu
+langchain<1.0
+
+# Modern Web API (FastAPI)
+fastapi
+uvicorn
+
+# Legacy Streamlit Dashboard & Voice
+streamlit
+plotly
+SpeechRecognition
+gTTS
+pygame
+audio-recorder-streamlit

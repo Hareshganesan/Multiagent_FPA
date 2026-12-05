@@ -1,0 +1,12 @@
+.venv/
+venv/
+.env
+agents/.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+Thumbs.db

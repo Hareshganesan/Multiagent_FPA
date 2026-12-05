@@ -261,7 +261,8 @@ Each agent is autonomous, specialized, and outputs structured JSON for downstrea
 - **Vector Store:** FAISS, sentence-transformers
 - **LLM:** google-generativeai (Gemini 2.0 Flash)
 - **Voice:** speech_recognition, gTTS, pygame
-- **Web UI:** streamlit, plotly, pandas
+- **Web UI (Modern):** React 19, TypeScript, Vite, Tailwind CSS v4, Recharts, FastAPI + Uvicorn
+- **Web UI (Legacy):** streamlit, plotly, pandas
 - **Scraping:** Firecrawl MCP API (optional)
 
 ### Development Tools:
@@ -416,7 +417,37 @@ Requires: Microphone + speakers
 
 ---
 
-### Option 3: Launch Streamlit Dashboard
+### Option 3: Launch Modern Web UI (FastAPI + React Minimalist Brutalist)
+
+```bash
+# Build frontend once (requires Node.js 18+)
+cd frontend
+npm install
+npm run build
+cd ..
+
+# Start FastAPI server (serves API + built React app)
+uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Or on Windows PowerShell:
+
+```powershell
+.\start_modern_ui.ps1
+```
+
+**Features:**
+- **01 OVERVIEW:** Portfolio signal, KPI grid, regional performance & capital weight, VaR/Sharpe telemetry, and leaders/laggards
+- **02 EQUITIES:** Filterable & sortable Asian tech equities with intraday range bars and stock deep-dive slide-over
+- **03 SENTIMENT:** Regional sentiment chart, scraper signal matrix, and filterable news intelligence feed
+- **04 COPILOT AND RAG:** Gemini Q&A, Morning Brief generator, Web Speech dictation + gTTS audio, and offline FAISS semantic retriever
+- **05 AGENTS AND PIPELINE:** 6-agent readiness monitor, live workflow triggers (`quick_analysis`, `sentiment_check`, `rebuild_index`, `full_pipeline`), and `.env` key manager
+
+**Access:** http://127.0.0.1:8000
+
+---
+
+### Option 4: Launch Legacy Streamlit Dashboard
 
 ```bash
 cd streamlit_app
@@ -457,16 +488,26 @@ financial-assistant/
 │       ├── faiss_index.bin
 │       └── metadata.json
 │
+├── backend/                         # FastAPI API gateway
+│   └── main.py                     # REST endpoints + SPA serving
+│
+├── frontend/                        # React + TypeScript + Tailwind v4 UI
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.ts
+│   └── src/
+│
 ├── orchestrator/                    # Workflow coordinator
 │   ├── orchestrator.py             # Main orchestrator
 │   └── orchestrator_log_*.json     # Execution logs
 │
-├── streamlit_app/                   # Web dashboard
+├── streamlit_app/                   # Legacy web dashboard
 │   └── app.py                      # Streamlit application
 │
 ├── .env                             # Environment variables (NOT in repo)
 ├── .gitignore                       # Git ignore rules
 ├── requirements.txt                 # Python dependencies
+├── start_modern_ui.ps1              # Windows launcher for FastAPI + React UI
 └── README.md                        # This file
 ```
 
