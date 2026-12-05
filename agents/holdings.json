@@ -1,0 +1,135 @@
+{
+  "TSM": {
+    "shares": 1000,
+    "avg_cost": 95.5,
+    "region": "East Asia",
+    "country": "Taiwan",
+    "sector": "Technology"
+  },
+  "005930.KS": {
+    "shares": 500,
+    "avg_cost": 71000,
+    "region": "East Asia",
+    "country": "South Korea",
+    "sector": "Technology"
+  },
+  "0700.HK": {
+    "shares": 200,
+    "avg_cost": 400.0,
+    "region": "East Asia",
+    "country": "Hong Kong",
+    "sector": "Technology"
+  },
+  "6758.T": {
+    "shares": 300,
+    "avg_cost": 4500.0,
+    "region": "East Asia",
+    "country": "Japan",
+    "sector": "Technology"
+  },
+  "9888.HK": {
+    "shares": 400,
+    "avg_cost": 120.0,
+    "region": "East Asia",
+    "country": "Hong Kong",
+    "sector": "Technology"
+  },
+  "BABA": {
+    "shares": 250,
+    "avg_cost": 85.0,
+    "region": "East Asia",
+    "country": "China",
+    "sector": "Technology"
+  },
+  "9984.T": {
+    "shares": 150,
+    "avg_cost": 5800.0,
+    "region": "East Asia",
+    "country": "Japan",
+    "sector": "Technology"
+  },
+  "000660.KS": {
+    "shares": 300,
+    "avg_cost": 128000,
+    "region": "East Asia",
+    "country": "South Korea",
+    "sector": "Technology"
+  },
+  "TCS.BO": {
+    "shares": 100,
+    "avg_cost": 3500.0,
+    "region": "South Asia",
+    "country": "India",
+    "sector": "Technology"
+  },
+  "INFY.BO": {
+    "shares": 150,
+    "avg_cost": 1800.0,
+    "region": "South Asia",
+    "country": "India",
+    "sector": "Technology"
+  },
+  "WIPRO.BO": {
+    "shares": 200,
+    "avg_cost": 450.0,
+    "region": "South Asia",
+    "country": "India",
+    "sector": "Technology"
+  },
+  "HCLTECH.BO": {
+    "shares": 120,
+    "avg_cost": 1200.0,
+    "region": "South Asia",
+    "country": "India",
+    "sector": "Technology"
+  },
+  "ADVANC.BK": {
+    "shares": 1000,
+    "avg_cost": 200.0,
+    "region": "Southeast Asia",
+    "country": "Thailand",
+    "sector": "Telecommunications"
+  },
+  "U11.SI": {
+    "shares": 500,
+    "avg_cost": 3.5,
+    "region": "Southeast Asia",
+    "country": "Singapore",
+    "sector": "Technology"
+  },
+  "TLKM.JK": {
+    "shares": 2000,
+    "avg_cost": 3500.0,
+    "region": "Southeast Asia",
+    "country": "Indonesia",
+    "sector": "Telecommunications"
+  },
+  "5185.KL": {
+    "shares": 800,
+    "avg_cost": 4.2,
+    "region": "Southeast Asia",
+    "country": "Malaysia",
+    "sector": "Telecommunications"
+  },
+  "EMAAR.AE": {
+    "shares": 500,
+    "avg_cost": 8.5,
+    "region": "Western Asia",
+    "country": "UAE",
+    "sector": "Real Estate/Tech"
+  },
+  "2222.SR": {
+    "shares": 100,
+    "avg_cost": 28.5,
+    "region": "Western Asia",
+    "country": "Saudi Arabia",
+    "sector": "Energy/Tech"
+  },
+  "CHKP": {
+    "shares": 120,
+    "avg_cost": 165.0,
+    "region": "Western Asia",
+    "country": "Israel",
+    "sector": "Technology"
+  }
+}

@@ -93,9 +93,9 @@ export function SentimentTab({ portfolio }: SentimentTabProps) {
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: '11px', fontFamily: 'IBM Plex Mono' }} />
-                <Bar dataKey="Positive" stackId="a" fill="#0F7B3F" radius={0} />
-                <Bar dataKey="Neutral" stackId="a" fill="#0E0E0E" radius={0} />
-                <Bar dataKey="Negative" stackId="a" fill="#D12C1A" radius={0} />
+                <Bar dataKey="Positive" stackId="a" fill="#0F7B3F" radius={0} isAnimationActive={false} />
+                <Bar dataKey="Neutral" stackId="a" fill="#0E0E0E" radius={0} isAnimationActive={false} />
+                <Bar dataKey="Negative" stackId="a" fill="#D12C1A" radius={0} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>

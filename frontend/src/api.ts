@@ -1,8 +1,11 @@
 import type {
   ChatResponse,
+  DebateResult,
   HealthResponse,
+  HoldingEntry,
   PipelineState,
   PortfolioResponse,
+  RebalanceSimulationResult,
   SearchResultItem,
 } from './types';
 
@@ -64,6 +67,35 @@ export const api = {
         body: JSON.stringify(payload),
       }
     ),
+  getHoldings: () =>
+    requestJson<{ holdings: Record<string, HoldingEntry> }>('/api/holdings'),
+  saveHolding: (payload: HoldingEntry & { symbol: string }) =>
+    requestJson<{ success: boolean; holdings: Record<string, HoldingEntry> }>(
+      '/api/holdings',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    ),
+  deleteHolding: (symbol: string) =>
+    requestJson<{ success: boolean; holdings: Record<string, HoldingEntry> }>(
+      `/api/holdings/${encodeURIComponent(symbol)}`,
+      { method: 'DELETE' }
+    ),
+  resetHoldings: () =>
+    requestJson<{ success: boolean; holdings: Record<string, HoldingEntry> }>(
+      '/api/holdings/reset',
+      { method: 'POST' }
+    ),
+  debateStock: (symbol: string) =>
+    requestJson<DebateResult>(`/api/debate/${encodeURIComponent(symbol)}`, {
+      method: 'POST',
+    }),
+  simulateRebalance: (regionWeights: Record<string, number>) =>
+    requestJson<RebalanceSimulationResult>('/api/rebalance/simulate', {
+      method: 'POST',
+      body: JSON.stringify({ region_weights: regionWeights }),
+    }),
 };
 
 export function formatCompactCurrency(value?: number | null): string {

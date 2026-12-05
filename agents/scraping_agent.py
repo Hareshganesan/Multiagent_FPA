@@ -94,45 +94,71 @@ NEGATIVE_KEYWORDS = {
 # ============================================================================
 
 class AdvancedSentimentAnalyzer:
-    """Advanced sentiment analysis with weighted scoring"""
+    """Financial sentiment analyzer using ProsusAI/finbert with keyword fallback."""
 
-    def __init__(self):
+    def __init__(self, use_finbert: bool = True):
         self.positive_keywords = POSITIVE_KEYWORDS
         self.negative_keywords = NEGATIVE_KEYWORDS
+        self.use_finbert = use_finbert
+        self._finbert_pipe = None
+        self._finbert_attempted = False
+        self.engine_name = "keyword"
+
+    def _ensure_finbert(self):
+        if not self.use_finbert or self._finbert_attempted:
+            return
+        self._finbert_attempted = True
+        try:
+            from transformers import pipeline
+
+            self._finbert_pipe = pipeline(
+                "text-classification",
+                model="ProsusAI/finbert",
+                tokenizer="ProsusAI/finbert",
+                truncation=True,
+                max_length=256,
+            )
+            self.engine_name = "finbert"
+            logger.info("Loaded ProsusAI/finbert sentiment pipeline")
+        except Exception as e:
+            logger.warning(f"FinBERT unavailable, using keyword fallback: {e}")
+            self._finbert_pipe = None
+            self.engine_name = "keyword"
 
     def analyze_text(self, text: str) -> Tuple[str, float]:
-        """Analyze text sentiment with confidence score"""
+        """Analyze financial text sentiment with confidence score."""
         if not text:
             return "neutral", 0.5
 
-        text_lower = text.lower()
+        self._ensure_finbert()
+        if self._finbert_pipe is not None:
+            try:
+                out = self._finbert_pipe(text[:1000])[0]
+                label = str(out.get("label", "neutral")).lower()
+                if label not in {"positive", "negative", "neutral"}:
+                    label = "neutral"
+                score = float(out.get("score", 0.5))
+                return label, round(score, 2)
+            except Exception as e:
+                logger.warning(f"FinBERT inference failed, falling back: {e}")
 
+        text_lower = text.lower()
         positive_score = sum(
             weight for keyword, weight in self.positive_keywords.items()
             if keyword in text_lower
         )
-
         negative_score = sum(
             weight for keyword, weight in self.negative_keywords.items()
             if keyword in text_lower
         )
-
         total_score = positive_score + negative_score
-
         if total_score == 0:
             return "neutral", 0.5
-
         if positive_score > negative_score:
-            sentiment = "positive"
-            confidence = positive_score / (positive_score + negative_score)
-        elif negative_score > positive_score:
-            sentiment = "negative"
-            confidence = negative_score / (positive_score + negative_score)
-        else:
-            sentiment = "neutral"
-            confidence = 0.5
-
-        return sentiment, round(confidence, 2)
+            return "positive", round(positive_score / total_score, 2)
+        if negative_score > positive_score:
+            return "negative", round(negative_score / total_score, 2)
+        return "neutral", 0.5
 
     def extract_key_phrases(self, text: str, max_phrases: int = 5) -> List[str]:
         """Extract key financial phrases"""
@@ -273,11 +299,13 @@ class EnhancedMultiRegionScrapingAgent:
             articles = []
 
             for entry in feed.entries[:max_articles]:
+                raw_summary = entry.get("summary", "")
+                clean_summary = BeautifulSoup(raw_summary, "html.parser").get_text(" ", strip=True) if raw_summary else ""
                 article = {
                     "title": entry.get("title", "No title"),
                     "link": entry.get("link", ""),
                     "published": entry.get("published", entry.get("updated", "N/A")),
-                    "summary": entry.get("summary", ""),
+                    "summary": clean_summary,
                     "source": entry.get("source", {}).get("title", "Google News RSS"),
                     "symbol": symbol
                 }
@@ -409,17 +437,23 @@ class EnhancedMultiRegionScrapingAgent:
         }
 
     def analyze_regional_sentiment(self, region: str) -> Dict:
-        """Analyze sentiment for all stocks in a region"""
-        if region not in ASIAN_TECH_STOCKS:
+        """Analyze sentiment for all stocks in a region (preferring holdings.json)."""
+        stocks: List[str] = []
+        try:
+            from api_agent import get_regional_portfolio
+
+            holdings = get_regional_portfolio(region)
+            if holdings:
+                stocks = list(holdings.keys())
+        except Exception:
+            stocks = []
+
+        if not stocks and region in ASIAN_TECH_STOCKS:
+            for _, symbols in ASIAN_TECH_STOCKS[region].items():
+                stocks.extend(symbols)
+
+        if not stocks:
             return {"error": f"Region '{region}' not found"}
-
-        print(f"\n{'='*70}")
-        print(f"📊 Sentiment Analysis: {region}")
-        print(f"{'='*70}")
-
-        stocks = []
-        for country, symbols in ASIAN_TECH_STOCKS[region].items():
-            stocks.extend(symbols)
 
         results = {
             "region": region,
@@ -458,15 +492,15 @@ class EnhancedMultiRegionScrapingAgent:
     def _generate_recommendation(self, sentiment: str, confidence: float) -> str:
         """Generate trading recommendation"""
         if sentiment == "positive" and confidence > 0.7:
-            return "🟢 STRONG BUY"
+            return "STRONG BUY"
         elif sentiment == "positive" and confidence > 0.5:
-            return "🟢 BUY"
+            return "BUY"
         elif sentiment == "negative" and confidence > 0.7:
-            return "🔴 STRONG SELL"
+            return "STRONG SELL"
         elif sentiment == "negative" and confidence > 0.5:
-            return "🔴 SELL"
+            return "SELL"
         else:
-            return "🟡 HOLD"
+            return "HOLD"
 
     def save_results(self, results: Dict, filename: Optional[str] = None) -> str:
         """Save analysis results to JSON"""

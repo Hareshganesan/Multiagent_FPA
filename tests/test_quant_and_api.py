@@ -1,0 +1,166 @@
+import sys
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+import numpy as np
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+AGENTS_DIR = PROJECT_ROOT / "agents"
+if str(AGENTS_DIR) not in sys.path:
+    sys.path.insert(0, str(AGENTS_DIR))
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+import api_agent
+from analysis_agent import FinancialAnalysisAgent
+from backend.main import app
+
+
+def _make_synthetic_api_data():
+    """Build deterministic multi-currency 30-day dataset for quant unit tests."""
+    dates = [f"2026-01-{day:02d}" for day in range(1, 31)]
+    # Opposite daily moves with realistic variance so correlation is negative and Sharpe is finite
+    rets_a = [1.8 if i % 2 == 0 else -1.5 for i in range(30)]
+    rets_b = [-1.4 if i % 2 == 0 else 1.7 for i in range(30)]
+
+    hist_a = [
+        {"date": d, "close": 100.0, "close_usd": 100.0, "return_pct": r}
+        for d, r in zip(dates, rets_a)
+    ]
+    hist_b = [
+        {"date": d, "close": 1000.0, "close_usd": 10.0, "return_pct": r}
+        for d, r in zip(dates, rets_b)
+    ]
+
+    return {
+        "timestamp": "2026-02-01T00:00:00",
+        "base_currency": "USD",
+        "regions": {
+            "East Asia": {
+                "portfolio_size": 2,
+                "market_data": {
+                    "TSM": {
+                        "current_price": 200.0,
+                        "current_price_usd": 200.0,
+                        "change_percent": 1.0,
+                        "currency": "USD",
+                        "market_cap": 1_000_000_000_000,
+                        "market_cap_usd": 1_000_000_000_000,
+                        "sector": "Technology",
+                        "volume": 10_000_000,
+                        "position_value_usd": 20_000.0,
+                        "cost_basis_usd": 10_000.0,
+                        "unrealized_pnl_usd": 10_000.0,
+                        "history_90d": hist_a,
+                    },
+                    "005930.KS": {
+                        "current_price": 100_000.0,
+                        "current_price_usd": 75.0,
+                        "change_percent": -0.8,
+                        "currency": "KRW",
+                        "market_cap": 500_000_000_000_000,
+                        "market_cap_usd": 375_000_000_000,
+                        "sector": "Technology",
+                        "volume": 5_000_000,
+                        "position_value_usd": 15_000.0,
+                        "cost_basis_usd": 12_000.0,
+                        "unrealized_pnl_usd": 3_000.0,
+                        "history_90d": hist_b,
+                    },
+                },
+                "earnings_data": {
+                    "TSM": {"company_name": "TSMC", "earnings_growth": 0.35},
+                    "005930.KS": {"company_name": "Samsung", "earnings_growth": -0.10},
+                },
+            }
+        },
+    }
+
+
+def test_infer_currency_suffixes():
+    assert api_agent.infer_currency("TSM") == "USD"
+    assert api_agent.infer_currency("005930.KS") == "KRW"
+    assert api_agent.infer_currency("6758.T") == "JPY"
+    assert api_agent.infer_currency("TCS.BO") == "INR"
+    assert api_agent.infer_currency("TLKM.JK") == "IDR"
+    assert api_agent.infer_currency("2222.SR") == "SAR"
+    assert api_agent.infer_currency("CUSTOM", {"currency": "hkd"}) == "HKD"
+
+
+def test_quant_allocation_and_pnl_usd():
+    analyst = FinancialAnalysisAgent(api_data=_make_synthetic_api_data(), sentiment_data={})
+    alloc = analyst.calculate_portfolio_allocation()
+
+    assert alloc["total_stocks"] == 2
+    assert alloc["total_market_cap"] == 1_375_000_000_000.0
+    assert alloc["total_portfolio_value_usd"] == 35_000.0
+    assert alloc["total_cost_basis_usd"] == 22_000.0
+    assert alloc["total_unrealized_pnl_usd"] == 13_000.0
+    assert round(alloc["total_unrealized_pnl_pct"], 2) == 59.09
+
+
+def test_quant_risk_and_correlation_math():
+    analyst = FinancialAnalysisAgent(api_data=_make_synthetic_api_data(), sentiment_data={})
+    risk = analyst.calculate_risk_metrics()
+
+    assert risk["annualized_volatility_pct"] > 0
+    assert -10.0 < risk["sharpe_ratio"] < 15.0
+    assert risk["historical_max_drawdown_pct"] <= 0
+    assert risk["value_at_risk_99"] <= risk["value_at_risk_95"]
+    assert len(risk["equity_curve"]) == 30
+
+    corr = risk["correlation_matrix"]
+    assert corr["symbols"] == ["TSM", "005930.KS"]
+    mat = np.array(corr["matrix"])
+    assert np.allclose(np.diag(mat), [1.0, 1.0])
+    # Synthetic series move inversely, so off-diagonal correlation must be strongly negative
+    assert mat[0, 1] < -0.9
+    assert risk["avg_pairwise_correlation"] < -0.9
+
+
+def test_fastapi_endpoints():
+    client = TestClient(app)
+
+    r_health = client.get("/api/health")
+    assert r_health.status_code == 200
+    body = r_health.json()
+    assert all(body["agents"].values())
+
+    r_port = client.get("/api/portfolio")
+    assert r_port.status_code == 200
+    pdata = r_port.json()
+    assert "summary" in pdata
+    assert len(pdata["stocks"]) >= 1
+
+    r_hold = client.get("/api/holdings")
+    assert r_hold.status_code == 200
+    assert "TSM" in r_hold.json()["holdings"]
+
+    r_sess = client.get("/api/sessions")
+    assert r_sess.status_code == 200
+    codes = {s["code"] for s in r_sess.json()["sessions"]}
+    assert {"TWSE", "KRX", "TSE", "HKEX", "NSE", "SGX", "TADAWUL"}.issubset(codes)
+
+    r_deb = client.post("/api/debate/TSM")
+    assert r_deb.status_code == 200
+    deb = r_deb.json()
+    assert deb["symbol"] == "TSM"
+    assert deb["action"] in {"ACCUMULATE", "HOLD", "TRIM"}
+    assert 0 <= deb["conviction_score"] <= 100
+    assert deb["bull_case"] and deb["bear_case"] and deb["risk_verdict"]
+
+    r_sim = client.post(
+        "/api/rebalance/simulate",
+        json={
+            "region_weights": {
+                "East Asia": 25,
+                "South Asia": 25,
+                "Southeast Asia": 25,
+                "Western Asia": 25,
+            }
+        },
+    )
+    assert r_sim.status_code == 200
+    sim = r_sim.json()
+    assert sim["hhi_score"] < 0.25
+    assert len(sim["equity_curve"]) >= 10

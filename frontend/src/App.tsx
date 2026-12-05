@@ -154,6 +154,29 @@ export function App() {
               {portfolio?.stocks.length ?? 0} EQUITIES
             </div>
           </div>
+
+          {/* Live Asian Exchange Session Bar */}
+          {health?.sessions && health.sessions.length > 0 && (
+            <div className="py-2 border-t border-[#C9C6BE] flex items-center gap-2 overflow-x-auto text-[10px] font-mono-num uppercase">
+              <span className="text-[#5C5A54] shrink-0 font-semibold">SESSIONS</span>
+              {health.sessions.map((s) => (
+                <span
+                  key={s.code}
+                  className={`px-2 py-0.5 border shrink-0 flex items-center gap-1.5 ${
+                    s.status === 'OPEN'
+                      ? 'border-[#0F7B3F] bg-[#0F7B3F] text-[#F3F1EC]'
+                      : s.status === 'LUNCH'
+                      ? 'border-[#0E0E0E] bg-[#EAE7E0] text-[#0E0E0E]'
+                      : 'border-[#C9C6BE] text-[#5C5A54]'
+                  }`}
+                >
+                  <span className="font-bold">{s.code}</span>
+                  <span>{s.local_time}</span>
+                  <span>{s.status}</span>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </header>
 
@@ -182,6 +205,7 @@ export function App() {
                 stocks={portfolio.stocks}
                 selectedStock={selectedStock}
                 onSelectStock={setSelectedStock}
+                onHoldingsChanged={loadData}
               />
             )}
             {activeTab === 'sentiment' && portfolio && (

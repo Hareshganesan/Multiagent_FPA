@@ -8,7 +8,8 @@ pandas
 numpy
 
 # RAG & LLM
-google-generativeai
+google-genai
+transformers
 sentence-transformers
 faiss-cpu
 langchain<1.0

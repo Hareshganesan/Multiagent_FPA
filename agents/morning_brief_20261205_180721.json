@@ -1,0 +1,2198 @@
+{
+  "timestamp": "2026-12-05T18:07:21.916573",
+  "allocation": {
+    "by_region": {
+      "East Asia": {
+        "count": 8,
+        "market_cap": 4340429864051.67,
+        "position_value_usd": 757877.86,
+        "cost_basis_usd": 202752.74,
+        "avg_change": -4.29,
+        "symbols": [
+          "TSM",
+          "005930.KS",
+          "0700.HK",
+          "6758.T",
+          "9888.HK",
+          "BABA",
+          "9984.T",
+          "000660.KS"
+        ],
+        "percentage": 66.91,
+        "position_percentage": 93.15
+      },
+      "South Asia": {
+        "count": 4,
+        "market_cap": 212662911917.0,
+        "position_value_usd": 6901.54,
+        "cost_basis_usd": 9184.77,
+        "avg_change": 2.56,
+        "symbols": [
+          "TCS.BO",
+          "INFY.BO",
+          "WIPRO.BO",
+          "HCLTECH.BO"
+        ],
+        "percentage": 3.28,
+        "position_percentage": 0.85
+      },
+      "Southeast Asia": {
+        "count": 4,
+        "market_cap": 87841199650.49,
+        "position_value_usd": 24409.86,
+        "cost_basis_usd": 8448.68,
+        "avg_change": 0.44,
+        "symbols": [
+          "ADVANC.BK",
+          "U11.SI",
+          "TLKM.JK",
+          "5185.KL"
+        ],
+        "percentage": 1.35,
+        "position_percentage": 3.0
+      },
+      "Western Asia": {
+        "count": 3,
+        "market_cap": 1846364462038.09,
+        "position_value_usd": 24457.5,
+        "cost_basis_usd": 21740.56,
+        "avg_change": 1.22,
+        "symbols": [
+          "EMAAR.AE",
+          "2222.SR",
+          "CHKP"
+        ],
+        "percentage": 28.46,
+        "position_percentage": 3.01
+      }
+    },
+    "by_sector": {
+      "Technology": {
+        "count": 9,
+        "market_cap": 3841076752158.67,
+        "position_value_usd": 750598.98,
+        "symbols": [
+          "TSM",
+          "005930.KS",
+          "6758.T",
+          "000660.KS",
+          "TCS.BO",
+          "INFY.BO",
+          "WIPRO.BO",
+          "HCLTECH.BO",
+          "CHKP"
+        ],
+        "percentage": 59.21,
+        "position_percentage": 92.25
+      },
+      "Communication Services": {
+        "count": 5,
+        "market_cap": 558476882298.45,
+        "position_value_usd": 24664.62,
+        "symbols": [
+          "0700.HK",
+          "9888.HK",
+          "9984.T",
+          "ADVANC.BK",
+          "TLKM.JK"
+        ],
+        "percentage": 8.61,
+        "position_percentage": 3.03
+      },
+      "Consumer Cyclical": {
+        "count": 1,
+        "market_cap": 212555218944.0,
+        "position_value_usd": 21345.0,
+        "symbols": [
+          "BABA"
+        ],
+        "percentage": 3.28,
+        "position_percentage": 2.62
+      },
+      "Financial Services": {
+        "count": 2,
+        "market_cap": 47381913002.04,
+        "position_value_usd": 14390.66,
+        "symbols": [
+          "U11.SI",
+          "5185.KL"
+        ],
+        "percentage": 0.73,
+        "position_percentage": 1.77
+      },
+      "Real Estate": {
+        "count": 1,
+        "market_cap": 33690832848.16,
+        "position_value_usd": 1905.85,
+        "symbols": [
+          "EMAAR.AE"
+        ],
+        "percentage": 0.52,
+        "position_percentage": 0.23
+      },
+      "Energy": {
+        "count": 1,
+        "market_cap": 1794116838405.93,
+        "position_value_usd": 741.65,
+        "symbols": [
+          "2222.SR"
+        ],
+        "percentage": 27.66,
+        "position_percentage": 0.09
+      }
+    },
+    "total_market_cap": 6487298437657.25,
+    "total_portfolio_value_usd": 813646.76,
+    "total_cost_basis_usd": 242126.75,
+    "total_unrealized_pnl_usd": 571520.01,
+    "total_unrealized_pnl_pct": 236.04,
+    "total_stocks": 19,
+    "stocks": [
+      {
+        "symbol": "TSM",
+        "region": "East Asia",
+        "sector": "Technology",
+        "currency": "USD",
+        "market_cap": 1858883813376.0,
+        "market_cap_usd": 1858883813376.0,
+        "current_price": 358.41,
+        "current_price_usd": 358.41,
+        "change_percent": -4.69,
+        "volume": 13904500,
+        "position_value_usd": 358410.0,
+        "cost_basis_usd": 95500.0,
+        "unrealized_pnl_usd": 262910.0,
+        "company_name": "Taiwan Semiconductor Manufacturing Company Limited"
+      },
+      {
+        "symbol": "005930.KS",
+        "region": "East Asia",
+        "sector": "Technology",
+        "currency": "KRW",
+        "market_cap": 929501687707.13,
+        "market_cap_usd": 929501687707.13,
+        "current_price": 188800.0,
+        "current_price_usd": 142.7383,
+        "change_percent": -6.07,
+        "volume": 26210588,
+        "position_value_usd": 71369.15,
+        "cost_basis_usd": 26839.04,
+        "unrealized_pnl_usd": 44530.11,
+        "company_name": "Samsung Electronics Co., Ltd."
+      },
+      {
+        "symbol": "0700.HK",
+        "region": "East Asia",
+        "sector": "Communication Services",
+        "currency": "HKD",
+        "market_cap": 384338785510.43,
+        "market_cap_usd": 384338785510.43,
+        "current_price": 334.4,
+        "current_price_usd": 42.6825,
+        "change_percent": -2.17,
+        "volume": 24833868,
+        "position_value_usd": 8536.5,
+        "cost_basis_usd": 10211.11,
+        "unrealized_pnl_usd": -1674.61,
+        "company_name": "Tencent Holdings Limited"
+      },
+      {
+        "symbol": "6758.T",
+        "region": "East Asia",
+        "sector": "Technology",
+        "currency": "JPY",
+        "market_cap": 153457501574.59,
+        "market_cap_usd": 153457501574.59,
+        "current_price": 4247.0,
+        "current_price_usd": 26.3895,
+        "change_percent": -2.12,
+        "volume": 19570600,
+        "position_value_usd": 7916.85,
+        "cost_basis_usd": 8388.48,
+        "unrealized_pnl_usd": -471.63,
+        "company_name": "Sony Group Corporation"
+      },
+      {
+        "symbol": "9888.HK",
+        "region": "East Asia",
+        "sector": "Communication Services",
+        "currency": "HKD",
+        "market_cap": 21452736478.7,
+        "market_cap_usd": 21452736478.7,
+        "current_price": 61.8,
+        "current_price_usd": 7.8881,
+        "change_percent": -3.81,
+        "volume": 34698425,
+        "position_value_usd": 3155.24,
+        "cost_basis_usd": 6126.67,
+        "unrealized_pnl_usd": -2971.43,
+        "company_name": "Baidu, Inc."
+      },
+      {
+        "symbol": "BABA",
+        "region": "East Asia",
+        "sector": "Consumer Cyclical",
+        "currency": "USD",
+        "market_cap": 212555218944.0,
+        "market_cap_usd": 212555218944.0,
+        "current_price": 85.38,
+        "current_price_usd": 85.38,
+        "change_percent": -2.15,
+        "volume": 7496100,
+        "position_value_usd": 21345.0,
+        "cost_basis_usd": 21250.0,
+        "unrealized_pnl_usd": 95.0,
+        "company_name": "Alibaba Group Holding Limited"
+      },
+      {
+        "symbol": "9984.T",
+        "region": "East Asia",
+        "sector": "Communication Services",
+        "currency": "JPY",
+        "market_cap": 112226073660.87,
+        "market_cap_usd": 112226073660.87,
+        "current_price": 3169.0,
+        "current_price_usd": 19.6912,
+        "change_percent": -7.04,
+        "volume": 217015400,
+        "position_value_usd": 2953.68,
+        "cost_basis_usd": 5405.91,
+        "unrealized_pnl_usd": -2452.23,
+        "company_name": "SoftBank Group Corp."
+      },
+      {
+        "symbol": "000660.KS",
+        "region": "East Asia",
+        "sector": "Technology",
+        "currency": "KRW",
+        "market_cap": 668014046799.95,
+        "market_cap_usd": 668014046799.95,
+        "current_price": 1253000.0,
+        "current_price_usd": 947.3048,
+        "change_percent": -6.28,
+        "volume": 5719607,
+        "position_value_usd": 284191.44,
+        "cost_basis_usd": 29031.53,
+        "unrealized_pnl_usd": 255159.91,
+        "company_name": "SK hynix Inc."
+      },
+      {
+        "symbol": "TCS.BO",
+        "region": "South Asia",
+        "sector": "Technology",
+        "currency": "INR",
+        "market_cap": 99071313549.43,
+        "market_cap_usd": 99071313549.43,
+        "current_price": 2546.0,
+        "current_price_usd": 27.3822,
+        "change_percent": 1.84,
+        "volume": 235507,
+        "position_value_usd": 2738.22,
+        "cost_basis_usd": 3764.25,
+        "unrealized_pnl_usd": -1026.03,
+        "company_name": "Tata Consultancy Services Limited"
+      },
+      {
+        "symbol": "INFY.BO",
+        "region": "South Asia",
+        "sector": "Technology",
+        "currency": "INR",
+        "market_cap": 50966520893.06,
+        "market_cap_usd": 50966520893.06,
+        "current_price": 1169.9,
+        "current_price_usd": 12.5823,
+        "change_percent": 1.66,
+        "volume": 346050,
+        "position_value_usd": 1887.35,
+        "cost_basis_usd": 2903.85,
+        "unrealized_pnl_usd": -1016.5,
+        "company_name": "Infosys Limited"
+      },
+      {
+        "symbol": "WIPRO.BO",
+        "region": "South Asia",
+        "sector": "Technology",
+        "currency": "INR",
+        "market_cap": 20750687397.93,
+        "market_cap_usd": 20750687397.93,
+        "current_price": 195.0,
+        "current_price_usd": 2.0972,
+        "change_percent": 2.44,
+        "volume": 353289,
+        "position_value_usd": 419.44,
+        "cost_basis_usd": 967.95,
+        "unrealized_pnl_usd": -548.51,
+        "company_name": "Wipro Limited"
+      },
+      {
+        "symbol": "HCLTECH.BO",
+        "region": "South Asia",
+        "sector": "Technology",
+        "currency": "INR",
+        "market_cap": 41874390076.58,
+        "market_cap_usd": 41874390076.58,
+        "current_price": 1438.5,
+        "current_price_usd": 15.4711,
+        "change_percent": 4.31,
+        "volume": 308318,
+        "position_value_usd": 1856.53,
+        "cost_basis_usd": 1548.72,
+        "unrealized_pnl_usd": 307.81,
+        "company_name": "HCL Technologies Limited"
+      },
+      {
+        "symbol": "ADVANC.BK",
+        "region": "Southeast Asia",
+        "sector": "Communication Services",
+        "currency": "THB",
+        "market_cap": 29114079110.25,
+        "market_cap_usd": 29114079110.25,
+        "current_price": 331.0,
+        "current_price_usd": 9.7888,
+        "change_percent": -0.6,
+        "volume": 2432800,
+        "position_value_usd": 9788.8,
+        "cost_basis_usd": 5914.71,
+        "unrealized_pnl_usd": 3874.09,
+        "company_name": "Advanced Info Service Public Company Limited"
+      },
+      {
+        "symbol": "U11.SI",
+        "region": "Southeast Asia",
+        "sector": "Financial Services",
+        "currency": "SGD",
+        "market_cap": 46131175489.15,
+        "market_cap_usd": 46131175489.15,
+        "current_price": 36.29,
+        "current_price_usd": 28.021,
+        "change_percent": -0.08,
+        "volume": 3135680,
+        "position_value_usd": 14010.5,
+        "cost_basis_usd": 1351.25,
+        "unrealized_pnl_usd": 12659.25,
+        "company_name": "United Overseas Bank Limited"
+      },
+      {
+        "symbol": "TLKM.JK",
+        "region": "Southeast Asia",
+        "sector": "Communication Services",
+        "currency": "IDR",
+        "market_cap": 11345207538.2,
+        "market_cap_usd": 11345207538.2,
+        "current_price": 2120.0,
+        "current_price_usd": 0.1152,
+        "change_percent": 1.92,
+        "volume": 104119300,
+        "position_value_usd": 230.4,
+        "cost_basis_usd": 380.43,
+        "unrealized_pnl_usd": -150.03,
+        "company_name": "Perusahaan Perseroan (Persero) PT Telekomunikasi Indonesia Tbk"
+      },
+      {
+        "symbol": "5185.KL",
+        "region": "Southeast Asia",
+        "sector": "Financial Services",
+        "currency": "MYR",
+        "market_cap": 1250737512.89,
+        "market_cap_usd": 1250737512.89,
+        "current_price": 1.99,
+        "current_price_usd": 0.4752,
+        "change_percent": 0.51,
+        "volume": 719200,
+        "position_value_usd": 380.16,
+        "cost_basis_usd": 802.29,
+        "unrealized_pnl_usd": -422.13,
+        "company_name": "AFFIN Bank Berhad"
+      },
+      {
+        "symbol": "EMAAR.AE",
+        "region": "Western Asia",
+        "sector": "Real Estate",
+        "currency": "AED",
+        "market_cap": 33690832848.16,
+        "market_cap_usd": 33690832848.16,
+        "current_price": 14.0,
+        "current_price_usd": 3.8117,
+        "change_percent": 0.57,
+        "volume": 34476163,
+        "position_value_usd": 1905.85,
+        "cost_basis_usd": 1157.12,
+        "unrealized_pnl_usd": 748.73,
+        "company_name": "Emaar Properties PJSC"
+      },
+      {
+        "symbol": "2222.SR",
+        "region": "Western Asia",
+        "sector": "Energy",
+        "currency": "SAR",
+        "market_cap": 1794116838405.93,
+        "market_cap_usd": 1794116838405.93,
+        "current_price": 26.98,
+        "current_price_usd": 7.4165,
+        "change_percent": 0.0,
+        "volume": 4073137,
+        "position_value_usd": 741.65,
+        "cost_basis_usd": 783.44,
+        "unrealized_pnl_usd": -41.79,
+        "company_name": "Saudi Arabian Oil Company"
+      },
+      {
+        "symbol": "CHKP",
+        "region": "Western Asia",
+        "sector": "Technology",
+        "currency": "USD",
+        "market_cap": 18556790784.0,
+        "market_cap_usd": 18556790784.0,
+        "current_price": 181.75,
+        "current_price_usd": 181.75,
+        "change_percent": 3.1,
+        "volume": 2387200,
+        "position_value_usd": 21810.0,
+        "cost_basis_usd": 19800.0,
+        "unrealized_pnl_usd": 2010.0,
+        "company_name": "Check Point Software Technologies Ltd."
+      }
+    ]
+  },
+  "risk_metrics": {
+    "mean_return": -0.98,
+    "annualized_return_pct": -20.02,
+    "volatility": 44.45,
+    "annualized_volatility_pct": 44.45,
+    "sharpe_ratio": -0.54,
+    "sortino_ratio": -0.57,
+    "max_drawdown": -32.61,
+    "historical_max_drawdown_pct": -32.61,
+    "max_gain": 4.31,
+    "session_worst": -7.04,
+    "positive_stocks": 8,
+    "negative_stocks": 10,
+    "neutral_stocks": 1,
+    "total_stocks": 19,
+    "value_at_risk_95": -5.41,
+    "value_at_risk_99": -7.02,
+    "hhi_score": 0.3258,
+    "concentration_risk": "High (Concentrated)",
+    "return_correlation": 0.063,
+    "avg_pairwise_correlation": 0.063,
+    "correlation_matrix": {
+      "symbols": [
+        "TSM",
+        "005930.KS",
+        "0700.HK",
+        "6758.T",
+        "9888.HK",
+        "BABA",
+        "9984.T",
+        "000660.KS",
+        "TCS.BO",
+        "INFY.BO",
+        "WIPRO.BO",
+        "HCLTECH.BO",
+        "ADVANC.BK",
+        "U11.SI",
+        "TLKM.JK",
+        "5185.KL",
+        "EMAAR.AE",
+        "2222.SR",
+        "CHKP"
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.276,
+          -0.037,
+          -0.273,
+          0.089,
+          0.211,
+          0.294,
+          0.256,
+          -0.084,
+          0.004,
+          -0.141,
+          -0.099,
+          0.073,
+          0.189,
+          0.016,
+          -0.046,
+          0.019,
+          0.042,
+          -0.159
+        ],
+        [
+          0.276,
+          1.0,
+          0.001,
+          -0.096,
+          0.35,
+          0.024,
+          0.649,
+          0.936,
+          -0.367,
+          -0.094,
+          -0.284,
+          -0.262,
+          0.118,
+          -0.003,
+          -0.074,
+          0.127,
+          0.098,
+          0.055,
+          -0.138
+        ],
+        [
+          -0.037,
+          0.001,
+          1.0,
+          0.152,
+          0.586,
+          0.416,
+          0.087,
+          -0.047,
+          0.212,
+          0.116,
+          0.169,
+          0.118,
+          0.167,
+          0.075,
+          0.032,
+          0.18,
+          0.014,
+          0.015,
+          -0.048
+        ],
+        [
+          -0.273,
+          -0.096,
+          0.152,
+          1.0,
+          0.049,
+          -0.013,
+          -0.287,
+          -0.155,
+          0.208,
+          0.023,
+          0.256,
+          0.131,
+          0.158,
+          0.168,
+          0.049,
+          0.166,
+          0.112,
+          -0.155,
+          0.23
+        ],
+        [
+          0.089,
+          0.35,
+          0.586,
+          0.049,
+          1.0,
+          0.251,
+          0.347,
+          0.337,
+          -0.026,
+          -0.072,
+          -0.013,
+          -0.152,
+          0.079,
+          0.096,
+          0.037,
+          0.315,
+          -0.018,
+          0.012,
+          0.008
+        ],
+        [
+          0.211,
+          0.024,
+          0.416,
+          -0.013,
+          0.251,
+          1.0,
+          0.085,
+          0.063,
+          0.109,
+          0.0,
+          0.043,
+          0.082,
+          -0.058,
+          -0.09,
+          0.003,
+          0.048,
+          -0.014,
+          -0.01,
+          -0.118
+        ],
+        [
+          0.294,
+          0.649,
+          0.087,
+          -0.287,
+          0.347,
+          0.085,
+          1.0,
+          0.703,
+          -0.199,
+          -0.063,
+          -0.175,
+          -0.196,
+          0.054,
+          0.055,
+          -0.12,
+          0.183,
+          -0.038,
+          0.035,
+          -0.129
+        ],
+        [
+          0.256,
+          0.936,
+          -0.047,
+          -0.155,
+          0.337,
+          0.063,
+          0.703,
+          1.0,
+          -0.381,
+          -0.082,
+          -0.296,
+          -0.298,
+          0.049,
+          -0.029,
+          -0.102,
+          0.137,
+          0.136,
+          0.088,
+          -0.109
+        ],
+        [
+          -0.084,
+          -0.367,
+          0.212,
+          0.208,
+          -0.026,
+          0.109,
+          -0.199,
+          -0.381,
+          1.0,
+          0.382,
+          0.744,
+          0.714,
+          -0.029,
+          0.073,
+          -0.017,
+          0.165,
+          -0.071,
+          -0.022,
+          0.126
+        ],
+        [
+          0.004,
+          -0.094,
+          0.116,
+          0.023,
+          -0.072,
+          0.0,
+          -0.063,
+          -0.082,
+          0.382,
+          1.0,
+          0.373,
+          0.433,
+          -0.046,
+          0.039,
+          0.026,
+          0.049,
+          0.196,
+          0.044,
+          -0.017
+        ],
+        [
+          -0.141,
+          -0.284,
+          0.169,
+          0.256,
+          -0.013,
+          0.043,
+          -0.175,
+          -0.296,
+          0.744,
+          0.373,
+          1.0,
+          0.688,
+          0.029,
+          0.163,
+          -0.06,
+          0.239,
+          -0.016,
+          0.035,
+          0.029
+        ],
+        [
+          -0.099,
+          -0.262,
+          0.118,
+          0.131,
+          -0.152,
+          0.082,
+          -0.196,
+          -0.298,
+          0.714,
+          0.433,
+          0.688,
+          1.0,
+          -0.047,
+          0.134,
+          -0.052,
+          0.129,
+          -0.062,
+          -0.006,
+          0.083
+        ],
+        [
+          0.073,
+          0.118,
+          0.167,
+          0.158,
+          0.079,
+          -0.058,
+          0.054,
+          0.049,
+          -0.029,
+          -0.046,
+          0.029,
+          -0.047,
+          1.0,
+          0.244,
+          0.081,
+          0.119,
+          -0.053,
+          -0.065,
+          -0.03
+        ],
+        [
+          0.189,
+          -0.003,
+          0.075,
+          0.168,
+          0.096,
+          -0.09,
+          0.055,
+          -0.029,
+          0.073,
+          0.039,
+          0.163,
+          0.134,
+          0.244,
+          1.0,
+          -0.011,
+          0.133,
+          0.014,
+          -0.094,
+          0.054
+        ],
+        [
+          0.016,
+          -0.074,
+          0.032,
+          0.049,
+          0.037,
+          0.003,
+          -0.12,
+          -0.102,
+          -0.017,
+          0.026,
+          -0.06,
+          -0.052,
+          0.081,
+          -0.011,
+          1.0,
+          -0.008,
+          0.092,
+          0.021,
+          0.023
+        ],
+        [
+          -0.046,
+          0.127,
+          0.18,
+          0.166,
+          0.315,
+          0.048,
+          0.183,
+          0.137,
+          0.165,
+          0.049,
+          0.239,
+          0.129,
+          0.119,
+          0.133,
+          -0.008,
+          1.0,
+          0.186,
+          0.199,
+          0.004
+        ],
+        [
+          0.019,
+          0.098,
+          0.014,
+          0.112,
+          -0.018,
+          -0.014,
+          -0.038,
+          0.136,
+          -0.071,
+          0.196,
+          -0.016,
+          -0.062,
+          -0.053,
+          0.014,
+          0.092,
+          0.186,
+          1.0,
+          0.108,
+          0.061
+        ],
+        [
+          0.042,
+          0.055,
+          0.015,
+          -0.155,
+          0.012,
+          -0.01,
+          0.035,
+          0.088,
+          -0.022,
+          0.044,
+          0.035,
+          -0.006,
+          -0.065,
+          -0.094,
+          0.021,
+          0.199,
+          0.108,
+          1.0,
+          -0.17
+        ],
+        [
+          -0.159,
+          -0.138,
+          -0.048,
+          0.23,
+          0.008,
+          -0.118,
+          -0.129,
+          -0.109,
+          0.126,
+          -0.017,
+          0.029,
+          0.083,
+          -0.03,
+          0.054,
+          0.023,
+          0.004,
+          0.061,
+          -0.17,
+          1.0
+        ]
+      ]
+    },
+    "equity_curve": [
+      {
+        "date": "2026-06-25",
+        "portfolio_index": 99.99,
+        "daily_return_pct": -0.007
+      },
+      {
+        "date": "2026-06-29",
+        "portfolio_index": 99.99,
+        "daily_return_pct": -0.001
+      },
+      {
+        "date": "2026-06-30",
+        "portfolio_index": 99.99,
+        "daily_return_pct": -0.004
+      },
+      {
+        "date": "2026-07-01",
+        "portfolio_index": 99.99,
+        "daily_return_pct": 0.002
+      },
+      {
+        "date": "2026-07-02",
+        "portfolio_index": 99.99,
+        "daily_return_pct": -0.002
+      },
+      {
+        "date": "2026-07-06",
+        "portfolio_index": 99.99,
+        "daily_return_pct": 0.004
+      },
+      {
+        "date": "2026-07-07",
+        "portfolio_index": 99.99,
+        "daily_return_pct": -0.001
+      },
+      {
+        "date": "2026-07-08",
+        "portfolio_index": 99.99,
+        "daily_return_pct": -0.002
+      },
+      {
+        "date": "2026-07-09",
+        "portfolio_index": 99.99,
+        "daily_return_pct": -0.002
+      },
+      {
+        "date": "2026-07-13",
+        "portfolio_index": 99.98,
+        "daily_return_pct": -0.005
+      },
+      {
+        "date": "2026-07-14",
+        "portfolio_index": 99.98,
+        "daily_return_pct": -0.002
+      },
+      {
+        "date": "2026-07-15",
+        "portfolio_index": 99.98,
+        "daily_return_pct": 0.001
+      },
+      {
+        "date": "2026-07-16",
+        "portfolio_index": 99.97,
+        "daily_return_pct": -0.008
+      },
+      {
+        "date": "2026-07-17",
+        "portfolio_index": 99.95,
+        "daily_return_pct": -0.024
+      },
+      {
+        "date": "2026-07-20",
+        "portfolio_index": 99.95,
+        "daily_return_pct": 0.002
+      },
+      {
+        "date": "2026-07-21",
+        "portfolio_index": 101.94,
+        "daily_return_pct": 1.987
+      },
+      {
+        "date": "2026-07-22",
+        "portfolio_index": 101.84,
+        "daily_return_pct": -0.093
+      },
+      {
+        "date": "2026-07-23",
+        "portfolio_index": 103.91,
+        "daily_return_pct": 2.03
+      },
+      {
+        "date": "2026-07-24",
+        "portfolio_index": 98.86,
+        "daily_return_pct": -4.862
+      },
+      {
+        "date": "2026-07-26",
+        "portfolio_index": 98.86,
+        "daily_return_pct": -0.001
+      },
+      {
+        "date": "2026-07-27",
+        "portfolio_index": 99.84,
+        "daily_return_pct": 0.999
+      },
+      {
+        "date": "2026-07-28",
+        "portfolio_index": 92.93,
+        "daily_return_pct": -6.925
+      },
+      {
+        "date": "2026-07-29",
+        "portfolio_index": 87.67,
+        "daily_return_pct": -5.66
+      },
+      {
+        "date": "2026-07-30",
+        "portfolio_index": 88.69,
+        "daily_return_pct": 1.164
+      },
+      {
+        "date": "2026-07-31",
+        "portfolio_index": 100.28,
+        "daily_return_pct": 13.07
+      },
+      {
+        "date": "2026-08-02",
+        "portfolio_index": 100.28,
+        "daily_return_pct": 0.0
+      },
+      {
+        "date": "2026-08-03",
+        "portfolio_index": 96.65,
+        "daily_return_pct": -3.622
+      },
+      {
+        "date": "2026-08-04",
+        "portfolio_index": 98.09,
+        "daily_return_pct": 1.489
+      },
+      {
+        "date": "2026-08-05",
+        "portfolio_index": 100.02,
+        "daily_return_pct": 1.968
+      },
+      {
+        "date": "2026-08-06",
+        "portfolio_index": 96.23,
+        "daily_return_pct": -3.785
+      },
+      {
+        "date": "2026-08-07",
+        "portfolio_index": 94.89,
+        "daily_return_pct": -1.39
+      },
+      {
+        "date": "2026-08-09",
+        "portfolio_index": 94.89,
+        "daily_return_pct": 0.0
+      },
+      {
+        "date": "2026-08-10",
+        "portfolio_index": 94.79,
+        "daily_return_pct": -0.108
+      },
+      {
+        "date": "2026-08-11",
+        "portfolio_index": 95.42,
+        "daily_return_pct": 0.664
+      },
+      {
+        "date": "2026-08-12",
+        "portfolio_index": 98.44,
+        "daily_return_pct": 3.165
+      },
+      {
+        "date": "2026-08-13",
+        "portfolio_index": 101.0,
+        "daily_return_pct": 2.596
+      },
+      {
+        "date": "2026-08-14",
+        "portfolio_index": 101.98,
+        "daily_return_pct": 0.974
+      },
+      {
+        "date": "2026-08-16",
+        "portfolio_index": 101.98,
+        "daily_return_pct": 0.0
+      },
+      {
+        "date": "2026-08-17",
+        "portfolio_index": 102.38,
+        "daily_return_pct": 0.386
+      },
+      {
+        "date": "2026-08-18",
+        "portfolio_index": 100.81,
+        "daily_return_pct": -1.531
+      },
+      {
+        "date": "2026-08-19",
+        "portfolio_index": 96.51,
+        "daily_return_pct": -4.265
+      },
+      {
+        "date": "2026-08-20",
+        "portfolio_index": 102.03,
+        "daily_return_pct": 5.719
+      },
+      {
+        "date": "2026-08-21",
+        "portfolio_index": 103.32,
+        "daily_return_pct": 1.266
+      },
+      {
+        "date": "2026-08-23",
+        "portfolio_index": 103.32,
+        "daily_return_pct": 0.0
+      },
+      {
+        "date": "2026-08-24",
+        "portfolio_index": 100.27,
+        "daily_return_pct": -2.948
+      },
+      {
+        "date": "2026-08-25",
+        "portfolio_index": 101.23,
+        "daily_return_pct": 0.953
+      },
+      {
+        "date": "2026-08-26",
+        "portfolio_index": 101.62,
+        "daily_return_pct": 0.392
+      },
+      {
+        "date": "2026-08-27",
+        "portfolio_index": 103.71,
+        "daily_return_pct": 2.048
+      },
+      {
+        "date": "2026-08-28",
+        "portfolio_index": 100.96,
+        "daily_return_pct": -2.647
+      },
+      {
+        "date": "2026-08-30",
+        "portfolio_index": 100.96,
+        "daily_return_pct": 0.0
+      },
+      {
+        "date": "2026-08-31",
+        "portfolio_index": 101.24,
+        "daily_return_pct": 0.28
+      },
+      {
+        "date": "2026-09-01",
+        "portfolio_index": 101.4,
+        "daily_return_pct": 0.151
+      },
+      {
+        "date": "2026-09-02",
+        "portfolio_index": 99.41,
+        "daily_return_pct": -1.957
+      },
+      {
+        "date": "2026-09-03",
+        "portfolio_index": 99.21,
+        "daily_return_pct": -0.2
+      },
+      {
+        "date": "2026-09-04",
+        "portfolio_index": 101.88,
+        "daily_return_pct": 2.689
+      },
+      {
+        "date": "2026-09-06",
+        "portfolio_index": 101.88,
+        "daily_return_pct": 0.0
+      },
+      {
+        "date": "2026-09-07",
+        "portfolio_index": 105.34,
+        "daily_return_pct": 3.396
+      },
+      {
+        "date": "2026-09-08",
+        "portfolio_index": 106.47,
+        "daily_return_pct": 1.066
+      },
+      {
+        "date": "2026-09-09",
+        "portfolio_index": 107.33,
+        "daily_return_pct": 0.816
+      },
+      {
+        "date": "2026-09-10",
+        "portfolio_index": 106.3,
+        "daily_return_pct": -0.965
+      },
+      {
+        "date": "2026-09-11",
+        "portfolio_index": 105.76,
+        "daily_return_pct": -0.508
+      },
+      {
+        "date": "2026-09-13",
+        "portfolio_index": 105.76,
+        "daily_return_pct": -0.001
+      },
+      {
+        "date": "2026-09-14",
+        "portfolio_index": 101.62,
+        "daily_return_pct": -3.914
+      },
+      {
+        "date": "2026-09-15",
+        "portfolio_index": 100.98,
+        "daily_return_pct": -0.624
+      },
+      {
+        "date": "2026-09-16",
+        "portfolio_index": 103.02,
+        "daily_return_pct": 2.021
+      },
+      {
+        "date": "2026-09-17",
+        "portfolio_index": 104.12,
+        "daily_return_pct": 1.063
+      },
+      {
+        "date": "2026-09-18",
+        "portfolio_index": 107.2,
+        "daily_return_pct": 2.964
+      },
+      {
+        "date": "2026-09-20",
+        "portfolio_index": 107.21,
+        "daily_return_pct": 0.001
+      },
+      {
+        "date": "2026-09-21",
+        "portfolio_index": 109.2,
+        "daily_return_pct": 1.856
+      },
+      {
+        "date": "2026-09-22",
+        "portfolio_index": 109.63,
+        "daily_return_pct": 0.402
+      },
+      {
+        "date": "2026-09-23",
+        "portfolio_index": 109.73,
+        "daily_return_pct": 0.083
+      },
+      {
+        "date": "2026-09-24",
+        "portfolio_index": 110.06,
+        "daily_return_pct": 0.308
+      },
+      {
+        "date": "2026-09-25",
+        "portfolio_index": 109.87,
+        "daily_return_pct": -0.174
+      },
+      {
+        "date": "2026-09-27",
+        "portfolio_index": 109.87,
+        "daily_return_pct": 0.0
+      },
+      {
+        "date": "2026-09-28",
+        "portfolio_index": 107.63,
+        "daily_return_pct": -2.043
+      },
+      {
+        "date": "2026-09-29",
+        "portfolio_index": 108.14,
+        "daily_return_pct": 0.475
+      },
+      {
+        "date": "2026-09-30",
+        "portfolio_index": 108.17,
+        "daily_return_pct": 0.032
+      },
+      {
+        "date": "2026-10-01",
+        "portfolio_index": 110.08,
+        "daily_return_pct": 1.76
+      },
+      {
+        "date": "2026-10-02",
+        "portfolio_index": 111.54,
+        "daily_return_pct": 1.333
+      },
+      {
+        "date": "2026-10-04",
+        "portfolio_index": 111.55,
+        "daily_return_pct": 0.001
+      },
+      {
+        "date": "2026-10-05",
+        "portfolio_index": 113.02,
+        "daily_return_pct": 1.322
+      },
+      {
+        "date": "2026-10-06",
+        "portfolio_index": 111.12,
+        "daily_return_pct": -1.678
+      },
+      {
+        "date": "2026-10-07",
+        "portfolio_index": 108.68,
+        "daily_return_pct": -2.203
+      },
+      {
+        "date": "2026-10-08",
+        "portfolio_index": 105.96,
+        "daily_return_pct": -2.502
+      },
+      {
+        "date": "2026-10-09",
+        "portfolio_index": 105.74,
+        "daily_return_pct": -0.202
+      },
+      {
+        "date": "2026-10-11",
+        "portfolio_index": 105.74,
+        "daily_return_pct": -0.0
+      },
+      {
+        "date": "2026-10-12",
+        "portfolio_index": 102.68,
+        "daily_return_pct": -2.896
+      },
+      {
+        "date": "2026-10-13",
+        "portfolio_index": 98.52,
+        "daily_return_pct": -4.053
+      },
+      {
+        "date": "2026-10-14",
+        "portfolio_index": 96.5,
+        "daily_return_pct": -2.054
+      },
+      {
+        "date": "2026-10-15",
+        "portfolio_index": 91.26,
+        "daily_return_pct": -5.43
+      },
+      {
+        "date": "2026-10-16",
+        "portfolio_index": 90.8,
+        "daily_return_pct": -0.504
+      },
+      {
+        "date": "2026-10-18",
+        "portfolio_index": 90.8,
+        "daily_return_pct": 0.002
+      },
+      {
+        "date": "2026-10-19",
+        "portfolio_index": 91.75,
+        "daily_return_pct": 1.051
+      },
+      {
+        "date": "2026-10-20",
+        "portfolio_index": 90.61,
+        "daily_return_pct": -1.249
+      },
+      {
+        "date": "2026-10-21",
+        "portfolio_index": 93.51,
+        "daily_return_pct": 3.206
+      },
+      {
+        "date": "2026-10-22",
+        "portfolio_index": 89.56,
+        "daily_return_pct": -4.226
+      },
+      {
+        "date": "2026-10-23",
+        "portfolio_index": 91.64,
+        "daily_return_pct": 2.326
+      },
+      {
+        "date": "2026-10-25",
+        "portfolio_index": 91.64,
+        "daily_return_pct": -0.001
+      },
+      {
+        "date": "2026-10-26",
+        "portfolio_index": 92.08,
+        "daily_return_pct": 0.48
+      },
+      {
+        "date": "2026-10-27",
+        "portfolio_index": 95.28,
+        "daily_return_pct": 3.47
+      },
+      {
+        "date": "2026-10-28",
+        "portfolio_index": 99.86,
+        "daily_return_pct": 4.805
+      },
+      {
+        "date": "2026-10-29",
+        "portfolio_index": 99.53,
+        "daily_return_pct": -0.322
+      },
+      {
+        "date": "2026-10-30",
+        "portfolio_index": 94.16,
+        "daily_return_pct": -5.402
+      },
+      {
+        "date": "2026-11-01",
+        "portfolio_index": 94.16,
+        "daily_return_pct": 0.0
+      },
+      {
+        "date": "2026-11-02",
+        "portfolio_index": 94.69,
+        "daily_return_pct": 0.565
+      },
+      {
+        "date": "2026-11-03",
+        "portfolio_index": 93.33,
+        "daily_return_pct": -1.435
+      },
+      {
+        "date": "2026-11-04",
+        "portfolio_index": 92.43,
+        "daily_return_pct": -0.965
+      },
+      {
+        "date": "2026-11-05",
+        "portfolio_index": 84.59,
+        "daily_return_pct": -8.484
+      },
+      {
+        "date": "2026-11-06",
+        "portfolio_index": 83.23,
+        "daily_return_pct": -1.605
+      },
+      {
+        "date": "2026-11-08",
+        "portfolio_index": 83.23,
+        "daily_return_pct": -0.0
+      },
+      {
+        "date": "2026-11-09",
+        "portfolio_index": 84.6,
+        "daily_return_pct": 1.645
+      },
+      {
+        "date": "2026-11-10",
+        "portfolio_index": 87.68,
+        "daily_return_pct": 3.647
+      },
+      {
+        "date": "2026-11-11",
+        "portfolio_index": 91.25,
+        "daily_return_pct": 4.063
+      },
+      {
+        "date": "2026-11-12",
+        "portfolio_index": 89.81,
+        "daily_return_pct": -1.571
+      },
+      {
+        "date": "2026-11-13",
+        "portfolio_index": 88.07,
+        "daily_return_pct": -1.937
+      },
+      {
+        "date": "2026-11-16",
+        "portfolio_index": 82.74,
+        "daily_return_pct": -6.057
+      },
+      {
+        "date": "2026-11-17",
+        "portfolio_index": 80.39,
+        "daily_return_pct": -2.841
+      },
+      {
+        "date": "2026-11-18",
+        "portfolio_index": 82.0,
+        "daily_return_pct": 2.01
+      },
+      {
+        "date": "2026-11-19",
+        "portfolio_index": 81.96,
+        "daily_return_pct": -0.057
+      },
+      {
+        "date": "2026-11-20",
+        "portfolio_index": 76.16,
+        "daily_return_pct": -7.068
+      },
+      {
+        "date": "2026-11-22",
+        "portfolio_index": 76.16,
+        "daily_return_pct": -0.001
+      },
+      {
+        "date": "2026-11-23",
+        "portfolio_index": 80.2,
+        "daily_return_pct": 5.297
+      },
+      {
+        "date": "2026-11-24",
+        "portfolio_index": 81.13,
+        "daily_return_pct": 1.157
+      },
+      {
+        "date": "2026-11-25",
+        "portfolio_index": 76.67,
+        "daily_return_pct": -5.495
+      },
+      {
+        "date": "2026-11-26",
+        "portfolio_index": 77.33,
+        "daily_return_pct": 0.867
+      },
+      {
+        "date": "2026-11-27",
+        "portfolio_index": 80.95,
+        "daily_return_pct": 4.669
+      },
+      {
+        "date": "2026-11-29",
+        "portfolio_index": 80.95,
+        "daily_return_pct": 0.0
+      },
+      {
+        "date": "2026-11-30",
+        "portfolio_index": 85.95,
+        "daily_return_pct": 6.181
+      },
+      {
+        "date": "2026-12-01",
+        "portfolio_index": 87.85,
+        "daily_return_pct": 2.208
+      },
+      {
+        "date": "2026-12-02",
+        "portfolio_index": 87.81,
+        "daily_return_pct": -0.044
+      },
+      {
+        "date": "2026-12-03",
+        "portfolio_index": 89.88,
+        "daily_return_pct": 2.362
+      },
+      {
+        "date": "2026-12-04",
+        "portfolio_index": 85.54,
+        "daily_return_pct": -4.836
+      }
+    ],
+    "stocks": [
+      {
+        "symbol": "TSM",
+        "region": "East Asia",
+        "change": -4.69,
+        "volume": 13904500,
+        "market_cap": 1858883813376.0,
+        "position_value_usd": 358410.0
+      },
+      {
+        "symbol": "005930.KS",
+        "region": "East Asia",
+        "change": -6.07,
+        "volume": 26210588,
+        "market_cap": 929501687707.13,
+        "position_value_usd": 71369.15
+      },
+      {
+        "symbol": "0700.HK",
+        "region": "East Asia",
+        "change": -2.17,
+        "volume": 24833868,
+        "market_cap": 384338785510.43,
+        "position_value_usd": 8536.5
+      },
+      {
+        "symbol": "6758.T",
+        "region": "East Asia",
+        "change": -2.12,
+        "volume": 19570600,
+        "market_cap": 153457501574.59,
+        "position_value_usd": 7916.85
+      },
+      {
+        "symbol": "9888.HK",
+        "region": "East Asia",
+        "change": -3.81,
+        "volume": 34698425,
+        "market_cap": 21452736478.7,
+        "position_value_usd": 3155.24
+      },
+      {
+        "symbol": "BABA",
+        "region": "East Asia",
+        "change": -2.15,
+        "volume": 7496100,
+        "market_cap": 212555218944.0,
+        "position_value_usd": 21345.0
+      },
+      {
+        "symbol": "9984.T",
+        "region": "East Asia",
+        "change": -7.04,
+        "volume": 217015400,
+        "market_cap": 112226073660.87,
+        "position_value_usd": 2953.68
+      },
+      {
+        "symbol": "000660.KS",
+        "region": "East Asia",
+        "change": -6.28,
+        "volume": 5719607,
+        "market_cap": 668014046799.95,
+        "position_value_usd": 284191.44
+      },
+      {
+        "symbol": "TCS.BO",
+        "region": "South Asia",
+        "change": 1.84,
+        "volume": 235507,
+        "market_cap": 99071313549.43,
+        "position_value_usd": 2738.22
+      },
+      {
+        "symbol": "INFY.BO",
+        "region": "South Asia",
+        "change": 1.66,
+        "volume": 346050,
+        "market_cap": 50966520893.06,
+        "position_value_usd": 1887.35
+      },
+      {
+        "symbol": "WIPRO.BO",
+        "region": "South Asia",
+        "change": 2.44,
+        "volume": 353289,
+        "market_cap": 20750687397.93,
+        "position_value_usd": 419.44
+      },
+      {
+        "symbol": "HCLTECH.BO",
+        "region": "South Asia",
+        "change": 4.31,
+        "volume": 308318,
+        "market_cap": 41874390076.58,
+        "position_value_usd": 1856.53
+      },
+      {
+        "symbol": "ADVANC.BK",
+        "region": "Southeast Asia",
+        "change": -0.6,
+        "volume": 2432800,
+        "market_cap": 29114079110.25,
+        "position_value_usd": 9788.8
+      },
+      {
+        "symbol": "U11.SI",
+        "region": "Southeast Asia",
+        "change": -0.08,
+        "volume": 3135680,
+        "market_cap": 46131175489.15,
+        "position_value_usd": 14010.5
+      },
+      {
+        "symbol": "TLKM.JK",
+        "region": "Southeast Asia",
+        "change": 1.92,
+        "volume": 104119300,
+        "market_cap": 11345207538.2,
+        "position_value_usd": 230.4
+      },
+      {
+        "symbol": "5185.KL",
+        "region": "Southeast Asia",
+        "change": 0.51,
+        "volume": 719200,
+        "market_cap": 1250737512.89,
+        "position_value_usd": 380.16
+      },
+      {
+        "symbol": "EMAAR.AE",
+        "region": "Western Asia",
+        "change": 0.57,
+        "volume": 34476163,
+        "market_cap": 33690832848.16,
+        "position_value_usd": 1905.85
+      },
+      {
+        "symbol": "2222.SR",
+        "region": "Western Asia",
+        "change": 0.0,
+        "volume": 4073137,
+        "market_cap": 1794116838405.93,
+        "position_value_usd": 741.65
+      },
+      {
+        "symbol": "CHKP",
+        "region": "Western Asia",
+        "change": 3.1,
+        "volume": 2387200,
+        "market_cap": 18556790784.0,
+        "position_value_usd": 21810.0
+      }
+    ]
+  },
+  "earnings_surprises": {
+    "beats": [
+      {
+        "symbol": "005930.KS",
+        "region": "East Asia",
+        "company_name": "Samsung Electronics Co., Ltd.",
+        "earnings_growth": 525.8,
+        "eps": "N/A",
+        "forward_pe": 2.4578907,
+        "pe_ratio": "N/A",
+        "revenue_growth": 1.269,
+        "profit_margins": 0.35808998
+      },
+      {
+        "symbol": "000660.KS",
+        "region": "East Asia",
+        "company_name": "SK hynix Inc.",
+        "earnings_growth": 205.1,
+        "eps": "N/A",
+        "forward_pe": 2.3298488,
+        "pe_ratio": "N/A",
+        "revenue_growth": 3.279,
+        "profit_margins": 0.70137
+      },
+      {
+        "symbol": "BABA",
+        "region": "East Asia",
+        "company_name": "Alibaba Group Holding Limited",
+        "earnings_growth": 196.5,
+        "eps": 6.73,
+        "forward_pe": 9.334369,
+        "pe_ratio": 12.686478,
+        "revenue_growth": 0.096,
+        "profit_margins": 0.109589994
+      },
+      {
+        "symbol": "TSM",
+        "region": "East Asia",
+        "company_name": "Taiwan Semiconductor Manufacturing Company Limited",
+        "earnings_growth": 68.7,
+        "eps": 15.43,
+        "forward_pe": 15.306664,
+        "pe_ratio": 23.228127,
+        "revenue_growth": 0.509,
+        "profit_margins": 0.51116
+      },
+      {
+        "symbol": "2222.SR",
+        "region": "Western Asia",
+        "company_name": "Saudi Arabian Oil Company",
+        "earnings_growth": 42.5,
+        "eps": 1.86,
+        "forward_pe": 16.15569,
+        "pe_ratio": 14.505376,
+        "revenue_growth": 0.26,
+        "profit_margins": 0.23211999
+      },
+      {
+        "symbol": "6758.T",
+        "region": "East Asia",
+        "company_name": "Sony Group Corporation",
+        "earnings_growth": 27.3,
+        "eps": 211.05,
+        "forward_pe": 23.182314,
+        "pe_ratio": 20.123194,
+        "revenue_growth": 0.103,
+        "profit_margins": -0.010290001
+      },
+      {
+        "symbol": "TCS.BO",
+        "region": "South Asia",
+        "company_name": "Tata Consultancy Services Limited",
+        "earnings_growth": 15.0,
+        "eps": 142.66,
+        "forward_pe": 15.847554,
+        "pe_ratio": 17.846628,
+        "revenue_growth": 0.112,
+        "profit_margins": 0.1822
+      },
+      {
+        "symbol": "ADVANC.BK",
+        "region": "Southeast Asia",
+        "company_name": "Advanced Info Service Public Company Limited",
+        "earnings_growth": 12.1,
+        "eps": 18.49,
+        "forward_pe": 17.26187,
+        "pe_ratio": 17.90157,
+        "revenue_growth": 0.068,
+        "profit_margins": 0.23674999
+      },
+      {
+        "symbol": "HCLTECH.BO",
+        "region": "South Asia",
+        "company_name": "HCL Technologies Limited",
+        "earnings_growth": 10.8,
+        "eps": 67.59,
+        "forward_pe": 18.47652,
+        "pe_ratio": 21.282736,
+        "revenue_growth": 0.022,
+        "profit_margins": 0.13247
+      },
+      {
+        "symbol": "EMAAR.AE",
+        "region": "Western Asia",
+        "company_name": "Emaar Properties PJSC",
+        "earnings_growth": 6.1,
+        "eps": 2.19,
+        "forward_pe": 6.032299,
+        "pe_ratio": 6.392694,
+        "revenue_growth": 0.027,
+        "profit_margins": 0.35994998
+      }
+    ],
+    "misses": [
+      {
+        "symbol": "CHKP",
+        "region": "Western Asia",
+        "company_name": "Check Point Software Technologies Ltd.",
+        "earnings_growth": -44.4,
+        "eps": 8.31,
+        "forward_pe": 16.461878,
+        "pe_ratio": 21.871239,
+        "revenue_growth": -0.011,
+        "profit_margins": 0.31744
+      },
+      {
+        "symbol": "5185.KL",
+        "region": "Southeast Asia",
+        "company_name": "AFFIN Bank Berhad",
+        "earnings_growth": -24.9,
+        "eps": 0.19,
+        "forward_pe": 8.820922,
+        "pe_ratio": 10.473684,
+        "revenue_growth": -0.013,
+        "profit_margins": 0.20611
+      },
+      {
+        "symbol": "TLKM.JK",
+        "region": "Southeast Asia",
+        "company_name": "Perusahaan Perseroan (Persero) PT Telekomunikasi Indonesia Tbk",
+        "earnings_growth": -15.7,
+        "eps": 163.95,
+        "forward_pe": 8.119184,
+        "pe_ratio": 12.930772,
+        "revenue_growth": 0.028,
+        "profit_margins": 0.114379995
+      }
+    ],
+    "in_line": [
+      {
+        "symbol": "0700.HK",
+        "region": "East Asia",
+        "company_name": "Tencent Holdings Limited",
+        "earnings_growth": 2.5,
+        "eps": 28.41,
+        "forward_pe": 10.021443,
+        "pe_ratio": 11.770503,
+        "revenue_growth": 0.075,
+        "profit_margins": 0.29389998
+      },
+      {
+        "symbol": "INFY.BO",
+        "region": "South Asia",
+        "company_name": "Infosys Limited",
+        "earnings_growth": -0.0,
+        "eps": 75.1,
+        "forward_pe": 14.670872,
+        "pe_ratio": 15.577897,
+        "revenue_growth": 0.014,
+        "profit_margins": 0.16217
+      },
+      {
+        "symbol": "WIPRO.BO",
+        "region": "South Asia",
+        "company_name": "Wipro Limited",
+        "earnings_growth": 4.5,
+        "eps": 12.73,
+        "forward_pe": 14.112018,
+        "pe_ratio": 15.318147,
+        "revenue_growth": 0.091,
+        "profit_margins": 0.13578
+      }
+    ],
+    "total_analyzed": 16
+  },
+  "sentiment_trends": {
+    "by_region": {
+      "East Asia": {
+        "positive": 10,
+        "negative": 0,
+        "neutral": 8,
+        "total": 18,
+        "overall_trend": "positive",
+        "positive_pct": 55.55555555555556,
+        "negative_pct": 0.0,
+        "neutral_pct": 44.44444444444444
+      },
+      "South Asia": {
+        "positive": 0,
+        "negative": 0,
+        "neutral": 5,
+        "total": 5,
+        "overall_trend": "neutral",
+        "positive_pct": 0.0,
+        "negative_pct": 0.0,
+        "neutral_pct": 100.0
+      },
+      "Southeast Asia": {
+        "positive": 3,
+        "negative": 0,
+        "neutral": 4,
+        "total": 7,
+        "overall_trend": "positive",
+        "positive_pct": 42.857142857142854,
+        "negative_pct": 0.0,
+        "neutral_pct": 57.14285714285714
+      },
+      "Central Asia": {
+        "positive": 0,
+        "negative": 0,
+        "neutral": 2,
+        "total": 2,
+        "overall_trend": "neutral",
+        "positive_pct": 0.0,
+        "negative_pct": 0.0,
+        "neutral_pct": 100.0
+      },
+      "Western Asia": {
+        "positive": 0,
+        "negative": 0,
+        "neutral": 3,
+        "total": 3,
+        "overall_trend": "neutral",
+        "positive_pct": 0.0,
+        "negative_pct": 0.0,
+        "neutral_pct": 100.0
+      }
+    },
+    "by_stock": {
+      "BABA": {
+        "sentiment": "positive",
+        "confidence": 1.0,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟢 STRONG BUY"
+      },
+      "9888.HK": {
+        "sentiment": "neutral",
+        "confidence": 0.67,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "TCEHY": {
+        "sentiment": "positive",
+        "confidence": 0.67,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟢 BUY"
+      },
+      "0700.HK": {
+        "sentiment": "positive",
+        "confidence": 0.67,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟢 BUY"
+      },
+      "BIDU": {
+        "sentiment": "positive",
+        "confidence": 1.0,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟢 STRONG BUY"
+      },
+      "6758.T": {
+        "sentiment": "positive",
+        "confidence": 1.0,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟢 STRONG BUY"
+      },
+      "6501.T": {
+        "sentiment": "positive",
+        "confidence": 0.67,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟢 BUY"
+      },
+      "9984.T": {
+        "sentiment": "neutral",
+        "confidence": 0.67,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "7974.T": {
+        "sentiment": "positive",
+        "confidence": 0.67,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟢 BUY"
+      },
+      "005930.KS": {
+        "sentiment": "positive",
+        "confidence": 1.0,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟢 STRONG BUY"
+      },
+      "000660.KS": {
+        "sentiment": "positive",
+        "confidence": 1.0,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟢 STRONG BUY"
+      },
+      "035720.KS": {
+        "sentiment": "neutral",
+        "confidence": 0.67,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "TSM": {
+        "sentiment": "neutral",
+        "confidence": 1.0,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "2330.TW": {
+        "sentiment": "neutral",
+        "confidence": 0.67,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "2454.TW": {
+        "sentiment": "neutral",
+        "confidence": 0.33,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "1211.HK": {
+        "sentiment": "positive",
+        "confidence": 0.67,
+        "region": "East Asia",
+        "article_count": 3,
+        "recommendation": "🟢 BUY"
+      },
+      "TCS.BO": {
+        "sentiment": "neutral",
+        "confidence": 1.0,
+        "region": "South Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "INFY.BO": {
+        "sentiment": "neutral",
+        "confidence": 1.0,
+        "region": "South Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "WIPRO.BO": {
+        "sentiment": "neutral",
+        "confidence": 1.0,
+        "region": "South Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "HCLTECH.BO": {
+        "sentiment": "neutral",
+        "confidence": 0.67,
+        "region": "South Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "PTCL.KA": {
+        "sentiment": "neutral",
+        "confidence": 0.67,
+        "region": "South Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "D05.SI": {
+        "sentiment": "positive",
+        "confidence": 0.67,
+        "region": "Southeast Asia",
+        "article_count": 3,
+        "recommendation": "🟢 BUY"
+      },
+      "5185.KL": {
+        "sentiment": "neutral",
+        "confidence": 1.0,
+        "region": "Southeast Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "ADVANC.BK": {
+        "sentiment": "positive",
+        "confidence": 0.67,
+        "region": "Southeast Asia",
+        "article_count": 3,
+        "recommendation": "🟢 BUY"
+      },
+      "TRUEIT.BK": {
+        "sentiment": "neutral",
+        "confidence": 1.0,
+        "region": "Southeast Asia",
+        "article_count": 1,
+        "recommendation": "🟡 HOLD"
+      },
+      "TLKM.JK": {
+        "sentiment": "neutral",
+        "confidence": 1.0,
+        "region": "Southeast Asia",
+        "article_count": 2,
+        "recommendation": "🟡 HOLD"
+      },
+      "VNM": {
+        "sentiment": "positive",
+        "confidence": 0.67,
+        "region": "Southeast Asia",
+        "article_count": 3,
+        "recommendation": "🟢 BUY"
+      },
+      "2222.SR": {
+        "sentiment": "neutral",
+        "confidence": 1.0,
+        "region": "Western Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      },
+      "EMAAR.AE": {
+        "sentiment": "neutral",
+        "confidence": 1.0,
+        "region": "Western Asia",
+        "article_count": 3,
+        "recommendation": "🟡 HOLD"
+      }
+    },
+    "overall": {
+      "positive": 13,
+      "negative": 0,
+      "neutral": 16,
+      "total": 29,
+      "positive_pct": 44.827586206896555,
+      "negative_pct": 0.0,
+      "neutral_pct": 55.172413793103445
+    }
+  },
+  "summary": {
+    "total_aum": 6487298437657.25,
+    "total_market_cap_usd": 6487298437657.25,
+    "total_portfolio_value_usd": 813646.76,
+    "total_cost_basis_usd": 242126.75,
+    "total_unrealized_pnl_usd": 571520.01,
+    "total_unrealized_pnl_pct": 236.04,
+    "total_stocks": 19,
+    "top_region": "East Asia",
+    "top_region_allocation": 93.15,
+    "mean_return": -0.98,
+    "annualized_return_pct": -20.02,
+    "volatility": 44.45,
+    "annualized_volatility_pct": 44.45,
+    "sharpe_ratio": -0.54,
+    "sortino_ratio": -0.57,
+    "historical_max_drawdown_pct": -32.61,
+    "hhi_score": 0.3258,
+    "avg_pairwise_correlation": 0.063,
+    "concentration_risk": "High (Concentrated)",
+    "earnings_beats": 10,
+    "earnings_misses": 3,
+    "sentiment_positive_pct": 44.83,
+    "sentiment_negative_pct": 0.0,
+    "recommendation": "HOLD - Elevated annualized volatility, maintain risk limits"
+  }
+}

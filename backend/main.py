@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 import threading
 from typing import Any, Dict, List, Optional
+from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv, set_key
 from fastapi import FastAPI, HTTPException, Query
@@ -151,6 +152,53 @@ class EnvSettingsRequest(BaseModel):
     fmp_api_key: Optional[str] = None
 
 
+class HoldingUpsertRequest(BaseModel):
+    symbol: str
+    shares: float
+    avg_cost: float
+    region: str
+    country: str = ""
+    sector: str = "Technology"
+
+
+class RebalanceRequest(BaseModel):
+    region_weights: Dict[str, float]
+
+
+EXCHANGE_SCHEDULES = [
+    {"code": "TWSE", "tz": "Asia/Taipei", "days": {0, 1, 2, 3, 4}, "sessions": [((9, 0), (13, 30))]},
+    {"code": "KRX", "tz": "Asia/Seoul", "days": {0, 1, 2, 3, 4}, "sessions": [((9, 0), (15, 30))]},
+    {"code": "TSE", "tz": "Asia/Tokyo", "days": {0, 1, 2, 3, 4}, "sessions": [((9, 0), (11, 30)), ((12, 30), (15, 0))]},
+    {"code": "HKEX", "tz": "Asia/Hong_Kong", "days": {0, 1, 2, 3, 4}, "sessions": [((9, 30), (12, 0)), ((13, 0), (16, 0))]},
+    {"code": "NSE", "tz": "Asia/Kolkata", "days": {0, 1, 2, 3, 4}, "sessions": [((9, 15), (15, 30))]},
+    {"code": "SGX", "tz": "Asia/Singapore", "days": {0, 1, 2, 3, 4}, "sessions": [((9, 0), (12, 0)), ((13, 0), (17, 0))]},
+    {"code": "TADAWUL", "tz": "Asia/Riyadh", "days": {6, 0, 1, 2, 3}, "sessions": [((10, 0), (15, 0))]},
+]
+
+
+def _get_asian_sessions() -> List[Dict[str, str]]:
+    results = []
+    for ex in EXCHANGE_SCHEDULES:
+        now_local = datetime.now(ZoneInfo(ex["tz"]))
+        wd = now_local.weekday()
+        hhmm = (now_local.hour, now_local.minute)
+        status = "CLOSED"
+        if wd in ex["days"]:
+            in_open = any(start <= hhmm < end for start, end in ex["sessions"])
+            if in_open:
+                status = "OPEN"
+            elif len(ex["sessions"]) > 1 and ex["sessions"][0][1] <= hhmm < ex["sessions"][1][0]:
+                status = "LUNCH"
+        results.append(
+            {
+                "code": ex["code"],
+                "local_time": now_local.strftime("%H:%M"),
+                "status": status,
+            }
+        )
+    return results
+
+
 @app.get("/api/health")
 def health_check():
     load_dotenv(ENV_PATH, override=True)
@@ -208,8 +256,14 @@ def health_check():
                 "vectors": vector_count,
             },
         },
+        "sessions": _get_asian_sessions(),
         "pipeline": _pipeline_state,
     }
+
+
+@app.get("/api/sessions")
+def get_market_sessions():
+    return {"sessions": _get_asian_sessions()}
 
 
 @app.get("/api/portfolio")
@@ -288,9 +342,17 @@ def get_portfolio():
                         "today_high": m.get("today_high"),
                         "today_low": m.get("today_low"),
                         "market_cap": m.get("market_cap"),
+                        "market_cap_usd": m.get("market_cap_usd"),
+                        "currency": m.get("currency", "USD"),
+                        "fx_rate_to_usd": m.get("fx_rate_to_usd", 1.0),
+                        "current_price_usd": m.get("current_price_usd"),
+                        "position_value_usd": m.get("position_value_usd"),
+                        "cost_basis_usd": m.get("cost_basis_usd"),
+                        "unrealized_pnl_usd": m.get("unrealized_pnl_usd"),
+                        "unrealized_pnl_pct": m.get("unrealized_pnl_pct"),
                         "data_date": m.get("data_date"),
-                        "shares": p.get("shares"),
-                        "avg_cost": p.get("avg_cost"),
+                        "shares": p.get("shares", m.get("shares")),
+                        "avg_cost": p.get("avg_cost", m.get("avg_cost")),
                         "last_reported_eps": e.get("last_reported_eps"),
                         "estimated_eps": e.get("estimated_eps"),
                         "pe_ratio": e.get("pe_ratio"),
@@ -317,6 +379,8 @@ def get_portfolio():
             "sentiment": sentiment_data.get("timestamp") if sentiment_data else None,
             "analysis": analysis_data.get("timestamp") if analysis_data else None,
         },
+        "base_currency": (api_data or {}).get("base_currency", "USD"),
+        "fx_rates_to_usd": (api_data or {}).get("fx_rates_to_usd", {}),
         "summary": (analysis_data or {}).get("summary", {}),
         "allocation": (analysis_data or {}).get("allocation", {}),
         "risk_metrics": (analysis_data or {}).get("risk_metrics", {}),
@@ -327,6 +391,44 @@ def get_portfolio():
         "stocks": stocks,
         "news_articles": news_articles,
     }
+
+
+@app.get("/api/holdings")
+def list_holdings():
+    from api_agent import load_portfolio_holdings
+
+    return {"holdings": load_portfolio_holdings()}
+
+
+@app.post("/api/holdings")
+def save_holding(req: HoldingUpsertRequest):
+    from api_agent import upsert_holding
+
+    holdings = upsert_holding(
+        symbol=req.symbol,
+        shares=req.shares,
+        avg_cost=req.avg_cost,
+        region=req.region,
+        country=req.country,
+        sector=req.sector,
+    )
+    return {"success": True, "holdings": holdings}
+
+
+@app.delete("/api/holdings/{symbol}")
+def remove_holding(symbol: str):
+    from api_agent import delete_holding
+
+    holdings = delete_holding(symbol)
+    return {"success": True, "holdings": holdings}
+
+
+@app.post("/api/holdings/reset")
+def reset_all_holdings():
+    from api_agent import reset_holdings
+
+    holdings = reset_holdings()
+    return {"success": True, "holdings": holdings}
 
 
 @app.get("/api/search")
@@ -385,6 +487,47 @@ def generate_brief():
         return result
     except Exception as e:
         return {"success": False, "error": str(e)}
+
+
+@app.post("/api/debate/{symbol}")
+def run_stock_debate(symbol: str):
+    load_dotenv(ENV_PATH, override=True)
+    portfolio = get_portfolio()
+    target = next((s for s in portfolio["stocks"] if s["symbol"].upper() == symbol.upper()), None)
+    if not target:
+        raise HTTPException(status_code=404, detail=f"Symbol '{symbol}' not found in latest market snapshot")
+
+    articles = target.get("articles", [])
+    summary = portfolio.get("summary", {})
+
+    if os.getenv("GEMINI_API_KEY"):
+        try:
+            lang = _get_language_agent()
+            with in_agents_dir():
+                return lang.debate_stock(target["symbol"], target, articles, summary)
+        except Exception as e:
+            # Graceful fallback to deterministic quant debate if Gemini fails/rate-limits
+            from language_agent import run_deterministic_debate
+
+            res = run_deterministic_debate(target["symbol"], target, articles, summary)
+            res["fallback_reason"] = str(e)
+            return res
+
+    from language_agent import run_deterministic_debate
+
+    return run_deterministic_debate(target["symbol"], target, articles, summary)
+
+
+@app.post("/api/rebalance/simulate")
+def simulate_portfolio_rebalance(req: RebalanceRequest):
+    with in_agents_dir():
+        from analysis_agent import FinancialAnalysisAgent
+
+        analyst = FinancialAnalysisAgent()
+        result = analyst.simulate_rebalance(req.region_weights)
+    if "error" in result:
+        raise HTTPException(status_code=400, detail=result["error"])
+    return result
 
 
 @app.post("/api/voice/tts")

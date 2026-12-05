@@ -3,6 +3,7 @@ venv/
 .env
 agents/.env
 __pycache__/
+.pytest_cache/
 *.pyc
 *.pyo
 *.pyd

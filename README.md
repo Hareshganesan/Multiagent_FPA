@@ -437,11 +437,16 @@ Or on Windows PowerShell:
 ```
 
 **Features:**
-- **01 OVERVIEW:** Portfolio signal, KPI grid, regional performance & capital weight, VaR/Sharpe telemetry, and leaders/laggards
-- **02 EQUITIES:** Filterable & sortable Asian tech equities with intraday range bars and stock deep-dive slide-over
-- **03 SENTIMENT:** Regional sentiment chart, scraper signal matrix, and filterable news intelligence feed
-- **04 COPILOT AND RAG:** Gemini Q&A, Morning Brief generator, Web Speech dictation + gTTS audio, and offline FAISS semantic retriever
-- **05 AGENTS AND PIPELINE:** 6-agent readiness monitor, live workflow triggers (`quick_analysis`, `sentiment_check`, `rebuild_index`, `full_pipeline`), and `.env` key manager
+- **01 OVERVIEW:** USD FX-normalized portfolio value & unrealized P&L, 90-day equity curve, annualized Sharpe/Sortino/VaR telemetry, N×N cross-stock correlation matrix, and interactive What-If regional rebalancer
+- **02 EQUITIES:** Editable holdings manager (`holdings.json`), local/USD pricing, intraday range bars, and stock deep-dive slide-over with **Multi-Agent Bull/Bear/Risk Debate**
+- **03 SENTIMENT:** Regional sentiment chart (`ProsusAI/finbert` with keyword fallback), scraper signal matrix, and filterable news feed
+- **04 COPILOT AND RAG:** `google-genai` Q&A, Morning Brief generator, Web Speech dictation + gTTS audio, and offline FAISS semantic retriever
+- **05 AGENTS AND PIPELINE:** Live Asian exchange sessions (`TWSE`, `KRX`, `TSE`, `HKEX`, `NSE`, `SGX`, `TADAWUL`), 6-agent monitor, workflow triggers, and `.env` key manager
+
+**Verification:**
+```bash
+pytest -v
+```
 
 **Access:** http://127.0.0.1:8000
 
