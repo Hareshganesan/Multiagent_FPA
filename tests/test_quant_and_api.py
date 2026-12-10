@@ -164,3 +164,15 @@ def test_fastapi_endpoints():
     sim = r_sim.json()
     assert sim["hhi_score"] < 0.25
     assert len(sim["equity_curve"]) >= 10
+
+
+def test_quant_edge_cases_and_rebalance_zero_weights():
+    empty_analyst = FinancialAnalysisAgent(api_data={}, sentiment_data={})
+    assert "error" in empty_analyst.calculate_portfolio_allocation()
+    assert "error" in empty_analyst.calculate_risk_metrics()
+    assert "error" in empty_analyst.simulate_rebalance({"East Asia": 100})
+
+    analyst = FinancialAnalysisAgent(api_data=_make_synthetic_api_data(), sentiment_data={})
+    sim_zero = analyst.simulate_rebalance({"East Asia": 0.0})
+    assert sim_zero["normalized_region_weights_pct"]["East Asia"] == 100.0
+    assert len(sim_zero["equity_curve"]) == 30
