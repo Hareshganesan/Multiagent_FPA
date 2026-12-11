@@ -176,3 +176,26 @@ def test_quant_edge_cases_and_rebalance_zero_weights():
     sim_zero = analyst.simulate_rebalance({"East Asia": 0.0})
     assert sim_zero["normalized_region_weights_pct"]["East Asia"] == 100.0
     assert len(sim_zero["equity_curve"]) == 30
+
+
+def test_analysis_agent_avoids_eager_retriever_import_and_filters_search():
+    # Importing analysis_agent for quant math must not eagerly load retriever_agent/ML stack
+    assert "retriever_agent" not in sys.modules
+
+    analyst_no_rag = FinancialAnalysisAgent(api_data={}, sentiment_data={})
+    assert "error" in analyst_no_rag.semantic_stock_search("TSMC")[0]
+
+    class _StubRetriever:
+        def retrieve(self, query: str, top_k: int = 5):
+            return [
+                {"metadata": {"type": "stock_data"}, "text": "TSMC market cap"},
+                {"metadata": {"type": "macro_news"}, "text": "Unrelated macro"},
+                {"metadata": {"type": "stock_sentiment"}, "text": "TSMC sentiment"},
+            ]
+
+    analyst_with_rag = FinancialAnalysisAgent(
+        retriever=_StubRetriever(), api_data={}, sentiment_data={}
+    )
+    hits = analyst_with_rag.semantic_stock_search("TSMC", top_k=5)
+    assert [h["metadata"]["type"] for h in hits] == ["stock_data", "stock_sentiment"]
+

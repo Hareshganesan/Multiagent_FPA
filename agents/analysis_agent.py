@@ -9,7 +9,7 @@ from datetime import datetime
 import json
 import logging
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import TYPE_CHECKING, Dict, List, Optional
 
 from dotenv import load_dotenv
 import numpy as np
@@ -17,11 +17,8 @@ import pandas as pd
 
 load_dotenv()
 
-try:
+if TYPE_CHECKING:
     from retriever_agent import FinancialRetrieverAgent
-    RETRIEVER_AVAILABLE = True
-except ImportError:
-    RETRIEVER_AVAILABLE = False
 
 logging.basicConfig(
     level=logging.INFO,
