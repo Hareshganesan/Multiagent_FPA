@@ -8,6 +8,7 @@ from collections import defaultdict
 from datetime import datetime
 import json
 import logging
+import math
 from pathlib import Path
 from typing import TYPE_CHECKING, Dict, List, Optional
 
@@ -202,16 +203,64 @@ class FinancialAnalysisAgent:
             dates = []
             rets = []
             for pt in hist:
+                if not isinstance(pt, dict):
+                    continue
                 r = pt.get("return_pct")
-                if r is not None:
-                    dates.append(pt["date"])
-                    rets.append(float(r) / 100.0)
+                dt_raw = pt.get("date")
+                if r is None or isinstance(r, bool) or not dt_raw:
+                    continue
+                try:
+                    val = float(r) / 100.0
+                except (TypeError, ValueError):
+                    continue
+                if not math.isfinite(val):
+                    continue
+                dt = pd.to_datetime(dt_raw, errors="coerce")
+                if pd.isna(dt):
+                    continue
+                dates.append(dt)
+                rets.append(val)
             if len(rets) >= 5:
-                series_map[sym] = pd.Series(rets, index=pd.to_datetime(dates))
+                series = pd.Series(rets, index=pd.DatetimeIndex(dates))
+                series = series[~series.index.duplicated(keep="last")]
+                if len(series) >= 5:
+                    series_map[sym] = series
         if not series_map:
             return pd.DataFrame()
         df = pd.DataFrame(series_map).sort_index()
         return df.dropna(how="all").fillna(0.0)
+
+    @staticmethod
+    def _compute_return_stats(port_daily: np.ndarray, risk_free_rate: float = 0.04) -> Dict:
+        """Compute annualized return/volatility, Sharpe, Sortino, drawdown, VaR, and cumulative curve."""
+        daily_rf = risk_free_rate / 252.0
+        excess = port_daily - daily_rf
+
+        daily_std = float(np.std(port_daily, ddof=1)) if len(port_daily) > 1 else 0.0
+        ann_vol = daily_std * np.sqrt(252) * 100.0
+        ann_ret = float(np.mean(port_daily)) * 252 * 100.0
+        sharpe = float((np.mean(excess) / daily_std) * np.sqrt(252)) if daily_std > 0 else 0.0
+
+        downside = excess[excess < 0]
+        downside_std = float(np.sqrt(np.mean(downside ** 2))) if len(downside) > 0 else 0.0
+        sortino = float((np.mean(excess) / downside_std) * np.sqrt(252)) if downside_std > 0 else 0.0
+
+        cum = np.cumprod(1.0 + port_daily)
+        running_max = np.maximum.accumulate(cum)
+        max_dd = float(np.min((cum / running_max - 1.0) * 100.0))
+        var_95 = float(np.percentile(port_daily * 100.0, 5))
+        var_99 = float(np.percentile(port_daily * 100.0, 1))
+
+        return {
+            "ann_ret": ann_ret,
+            "ann_vol": ann_vol,
+            "sharpe": sharpe,
+            "sortino": sortino,
+            "max_dd": max_dd,
+            "var_95": var_95,
+            "var_99": var_99,
+            "cum": cum,
+        }
 
     def calculate_risk_metrics(self, region: Optional[str] = None, risk_free_rate: float = 0.04) -> Dict:
         """
@@ -264,25 +313,15 @@ class FinancialAnalysisAgent:
                 weights = np.ones(len(returns_df.columns)) / len(returns_df.columns)
 
             port_daily = returns_df.values @ weights
-            daily_rf = risk_free_rate / 252.0
-            excess = port_daily - daily_rf
-
-            daily_std = float(np.std(port_daily, ddof=1)) if len(port_daily) > 1 else 0.0
-            ann_vol = daily_std * np.sqrt(252) * 100.0
-            ann_ret = float(np.mean(port_daily)) * 252 * 100.0
-            sharpe = float((np.mean(excess) / daily_std) * np.sqrt(252)) if daily_std > 0 else 0.0
-
-            downside = excess[excess < 0]
-            downside_std = float(np.sqrt(np.mean(downside ** 2))) if len(downside) > 0 else 0.0
-            sortino = float((np.mean(excess) / downside_std) * np.sqrt(252)) if downside_std > 0 else 0.0
-
-            cum = np.cumprod(1.0 + port_daily)
-            running_max = np.maximum.accumulate(cum)
-            drawdowns = (cum / running_max - 1.0) * 100.0
-            hist_max_dd = float(np.min(drawdowns))
-
-            var_95 = float(np.percentile(port_daily * 100.0, 5))
-            var_99 = float(np.percentile(port_daily * 100.0, 1))
+            stats = self._compute_return_stats(port_daily, risk_free_rate=risk_free_rate)
+            ann_vol = stats["ann_vol"]
+            ann_ret = stats["ann_ret"]
+            sharpe = stats["sharpe"]
+            sortino = stats["sortino"]
+            cum = stats["cum"]
+            hist_max_dd = stats["max_dd"]
+            var_95 = stats["var_95"]
+            var_99 = stats["var_99"]
 
             equity_curve = [
                 {
@@ -294,13 +333,15 @@ class FinancialAnalysisAgent:
             ]
 
             corr_df = returns_df.corr().fillna(0.0)
+            corr_values = corr_df.values.copy()
+            np.fill_diagonal(corr_values, 1.0)
             corr_symbols = list(corr_df.columns)
             corr_matrix = [
-                [round(float(val), 3) for val in row] for row in corr_df.values
+                [round(float(val), 3) for val in row] for row in corr_values
             ]
             n_sym = len(corr_symbols)
             if n_sym > 1:
-                off_diag = corr_df.values[~np.eye(n_sym, dtype=bool)]
+                off_diag = corr_values[~np.eye(n_sym, dtype=bool)]
                 avg_corr = float(np.mean(off_diag))
             else:
                 avg_corr = 1.0
@@ -527,11 +568,15 @@ class FinancialAnalysisAgent:
         if returns_df.empty:
             return {"error": "Insufficient historical return series for simulation"}
 
-        # Normalize positive target weights across regions present in returns_df
+        # Normalize positive finite target weights across regions present in returns_df
         present_regions = sorted({region_of[s] for s in returns_df.columns})
-        cleaned_targets = {
-            r: max(0.0, float(target_region_weights.get(r, 0.0))) for r in present_regions
-        }
+        cleaned_targets: Dict[str, float] = {}
+        for r in present_regions:
+            try:
+                w = float(target_region_weights.get(r, 0.0))
+            except (TypeError, ValueError):
+                w = 0.0
+            cleaned_targets[r] = max(0.0, w) if math.isfinite(w) else 0.0
         total_target = sum(cleaned_targets.values())
         if total_target <= 0:
             cleaned_targets = {r: 1.0 / len(present_regions) for r in present_regions}
@@ -554,21 +599,14 @@ class FinancialAnalysisAgent:
                 sim_weights[idx_pos] = cleaned_targets[r] * w_in
 
         port_daily = returns_df.values @ sim_weights
-        daily_rf = risk_free_rate / 252.0
-        excess = port_daily - daily_rf
-        daily_std = float(np.std(port_daily, ddof=1)) if len(port_daily) > 1 else 0.0
-        ann_vol = daily_std * np.sqrt(252) * 100.0
-        ann_ret = float(np.mean(port_daily)) * 252 * 100.0
-        sharpe = float((np.mean(excess) / daily_std) * np.sqrt(252)) if daily_std > 0 else 0.0
-
-        downside = excess[excess < 0]
-        downside_std = float(np.sqrt(np.mean(downside ** 2))) if len(downside) > 0 else 0.0
-        sortino = float((np.mean(excess) / downside_std) * np.sqrt(252)) if downside_std > 0 else 0.0
-
-        cum = np.cumprod(1.0 + port_daily)
-        running_max = np.maximum.accumulate(cum)
-        max_dd = float(np.min((cum / running_max - 1.0) * 100.0))
-        var_95 = float(np.percentile(port_daily * 100.0, 5))
+        stats = self._compute_return_stats(port_daily, risk_free_rate=risk_free_rate)
+        ann_vol = stats["ann_vol"]
+        ann_ret = stats["ann_ret"]
+        sharpe = stats["sharpe"]
+        sortino = stats["sortino"]
+        cum = stats["cum"]
+        max_dd = stats["max_dd"]
+        var_95 = stats["var_95"]
         hhi = float(np.sum(sim_weights ** 2))
 
         equity_curve = [

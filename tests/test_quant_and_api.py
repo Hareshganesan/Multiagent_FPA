@@ -199,3 +199,54 @@ def test_analysis_agent_avoids_eager_retriever_import_and_filters_search():
     hits = analyst_with_rag.semantic_stock_search("TSMC", top_k=5)
     assert [h["metadata"]["type"] for h in hits] == ["stock_data", "stock_sentiment"]
 
+
+def test_quant_handles_duplicate_dates_nonfinite_returns_and_flat_series():
+    data = _make_synthetic_api_data()
+    # Inject duplicate date, NaN, inf, and bad date into TSM history
+    hist_tsm = data["regions"]["East Asia"]["market_data"]["TSM"]["history_90d"]
+    hist_tsm.insert(2, {"date": hist_tsm[1]["date"], "return_pct": 9.9})
+    hist_tsm.append({"date": "2026-02-01", "return_pct": float("nan")})
+    hist_tsm.append({"date": "2026-02-02", "return_pct": float("inf")})
+    hist_tsm.append({"date": "not-a-date", "return_pct": 1.0})
+
+    # Add a flat (zero-variance) stock to ensure correlation diagonal remains 1.0
+    dates = [f"2026-01-{day:02d}" for day in range(1, 31)]
+    data["regions"]["East Asia"]["market_data"]["FLAT.HK"] = {
+        "current_price": 50.0,
+        "current_price_usd": 6.4,
+        "change_percent": 0.0,
+        "currency": "HKD",
+        "market_cap_usd": 10_000_000_000,
+        "sector": "Technology",
+        "volume": 100_000,
+        "position_value_usd": 5_000.0,
+        "cost_basis_usd": 5_000.0,
+        "history_90d": [{"date": d, "close": 50.0, "return_pct": 0.0} for d in dates],
+    }
+
+    analyst = FinancialAnalysisAgent(api_data=data, sentiment_data={})
+    risk = analyst.calculate_risk_metrics()
+    assert np.isfinite(risk["sharpe_ratio"])
+    assert np.isfinite(risk["annualized_volatility_pct"])
+
+    corr = risk["correlation_matrix"]
+    assert corr["symbols"] == ["TSM", "005930.KS", "FLAT.HK"]
+    mat = np.array(corr["matrix"])
+    assert np.allclose(np.diag(mat), [1.0, 1.0, 1.0])
+
+    # Non-finite / negative rebalance weights should normalize cleanly without NaNs
+    sim = analyst.simulate_rebalance({"East Asia": float("nan")})
+    assert sim["normalized_region_weights_pct"]["East Asia"] == 100.0
+    assert np.isfinite(sim["sharpe_ratio"])
+
+
+def test_fastapi_error_responses():
+    client = TestClient(app)
+
+    r_missing = client.post("/api/debate/NONEXISTENT_TICKER_XYZ")
+    assert r_missing.status_code == 404
+
+    r_empty_tts = client.post("/api/voice/tts", json={"text": "   "})
+    assert r_empty_tts.status_code == 400
+
+
