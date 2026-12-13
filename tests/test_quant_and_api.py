@@ -249,4 +249,61 @@ def test_fastapi_error_responses():
     r_empty_tts = client.post("/api/voice/tts", json={"text": "   "})
     assert r_empty_tts.status_code == 400
 
+    r_bad_wf = client.post("/api/pipeline/run", json={"workflow": "unknown_workflow"})
+    assert r_bad_wf.status_code == 400
+    assert client.get("/api/pipeline/status").json()["status"] == "idle"
+
+
+def test_holdings_validation_and_crud(tmp_path, monkeypatch):
+    monkeypatch.setattr(api_agent, "HOLDINGS_FILE", tmp_path / "holdings.json")
+    client = TestClient(app)
+
+    invalid_payloads = [
+        {"symbol": "   ", "shares": 10, "avg_cost": 50.0, "region": "East Asia"},
+        {"symbol": "TSM", "shares": 10, "avg_cost": 50.0, "region": "   "},
+        {"symbol": "TSM", "shares": 0, "avg_cost": 50.0, "region": "East Asia"},
+        {"symbol": "TSM", "shares": -5, "avg_cost": 50.0, "region": "East Asia"},
+        {"symbol": "TSM", "shares": 10, "avg_cost": -1.0, "region": "East Asia"},
+        {"symbol": "TSM", "shares": float("nan"), "avg_cost": 50.0, "region": "East Asia"},
+        {"symbol": "TSM", "shares": 10, "avg_cost": float("inf"), "region": "East Asia"},
+    ]
+    for payload in invalid_payloads:
+        if any(isinstance(v, float) and (v != v or v == float("inf")) for v in payload.values()):
+            # Standard JSON rejects NaN/Inf, so send raw JSON payload to test server-side validation too
+            import json as _json
+
+            raw = _json.dumps(payload)
+            resp = client.post(
+                "/api/holdings",
+                content=raw,
+                headers={"Content-Type": "application/json"},
+            )
+        else:
+            resp = client.post("/api/holdings", json=payload)
+        assert resp.status_code == 422
+
+    # Holdings file should not have been created by rejected requests
+    assert not (tmp_path / "holdings.json").exists()
+
+    # Valid upsert + delete round-trip
+    r_add = client.post(
+        "/api/holdings",
+        json={
+            "symbol": " 2330.tw ",
+            "shares": 100,
+            "avg_cost": 950.0,
+            "region": "East Asia",
+            "country": "Taiwan",
+            "sector": "Semiconductors",
+        },
+    )
+    assert r_add.status_code == 200
+    holdings = r_add.json()["holdings"]
+    assert "2330.TW" in holdings
+    assert holdings["2330.TW"]["shares"] == 100.0
+
+    r_del = client.delete("/api/holdings/2330.TW")
+    assert r_del.status_code == 200
+    assert "2330.TW" not in r_del.json()["holdings"]
+
 

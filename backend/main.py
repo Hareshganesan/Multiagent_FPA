@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from datetime import datetime
 import io
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -15,10 +16,12 @@ from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv, set_key
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 
 BACKEND_DIR = Path(__file__).parent.resolve()
 PROJECT_ROOT = BACKEND_DIR.parent
@@ -39,6 +42,24 @@ app = FastAPI(
     description="Modern API gateway for the 6-agent Asian Tech Portfolio Assistant",
     version="2.0.0",
 )
+
+
+def _sanitize_nonfinite(obj: Any) -> Any:
+    if isinstance(obj, float) and not math.isfinite(obj):
+        return str(obj)
+    if isinstance(obj, dict):
+        return {k: _sanitize_nonfinite(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_sanitize_nonfinite(v) for v in obj]
+    return obj
+
+
+@app.exception_handler(RequestValidationError)
+async def _validation_exception_handler(request, exc: RequestValidationError):
+    return JSONResponse(
+        status_code=422,
+        content={"detail": _sanitize_nonfinite(jsonable_encoder(exc.errors()))},
+    )
 
 app.add_middleware(
     CORSMiddleware,
@@ -159,6 +180,28 @@ class HoldingUpsertRequest(BaseModel):
     region: str
     country: str = ""
     sector: str = "Technology"
+
+    @field_validator("symbol", "region")
+    @classmethod
+    def _must_not_be_blank(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("must not be empty")
+        return cleaned
+
+    @field_validator("shares")
+    @classmethod
+    def _shares_must_be_positive_finite(cls, value: float) -> float:
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError("shares must be a finite number greater than 0")
+        return value
+
+    @field_validator("avg_cost")
+    @classmethod
+    def _avg_cost_must_be_nonnegative_finite(cls, value: float) -> float:
+        if not math.isfinite(value) or value < 0:
+            raise ValueError("avg_cost must be a finite non-negative number")
+        return value
 
 
 class RebalanceRequest(BaseModel):
@@ -697,8 +740,16 @@ def _run_pipeline_worker(workflow: str, region: Optional[str], symbol: Optional[
         _pipeline_state["finished_at"] = datetime.now().isoformat()
 
 
+VALID_WORKFLOWS = {"quick_analysis", "sentiment_check", "rebuild_index", "full_pipeline"}
+
+
 @app.post("/api/pipeline/run")
 def run_pipeline(req: PipelineRequest):
+    if req.workflow not in VALID_WORKFLOWS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unknown workflow: {req.workflow}. Expected one of {sorted(VALID_WORKFLOWS)}",
+        )
     if _pipeline_state["status"] == "running":
         raise HTTPException(status_code=409, detail="A pipeline job is already running")
     thread = threading.Thread(
@@ -724,7 +775,8 @@ if FRONTEND_DIST.exists():
     def serve_spa(full_path: str):
         if full_path.startswith("api/"):
             raise HTTPException(status_code=404, detail="Not found")
-        target = FRONTEND_DIST / full_path
-        if full_path and target.exists() and target.is_file():
+        dist_root = FRONTEND_DIST.resolve()
+        target = (dist_root / full_path).resolve()
+        if full_path and target.is_relative_to(dist_root) and target.is_file():
             return FileResponse(target)
-        return FileResponse(FRONTEND_DIST / "index.html")
+        return FileResponse(dist_root / "index.html")
