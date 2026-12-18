@@ -70,12 +70,30 @@ class FinancialAnalysisAgent:
             return None
 
     @staticmethod
-    def _usd_market_cap(market_data: Dict) -> float:
-        mcap = market_data.get("market_cap_usd")
-        if isinstance(mcap, (int, float)):
-            return float(mcap)
-        raw = market_data.get("market_cap", 0)
-        return float(raw) if isinstance(raw, (int, float)) else 0.0
+    def _safe_float(
+        value: object,
+        default: float = 0.0,
+        min_val: Optional[float] = None,
+    ) -> float:
+        """Convert numeric input to a finite float, rejecting bools, NaN, and Inf."""
+        if value is None or isinstance(value, bool):
+            return default
+        try:
+            num = float(value)
+        except (TypeError, ValueError):
+            return default
+        if not math.isfinite(num):
+            return default
+        if min_val is not None and num < min_val:
+            return min_val
+        return num
+
+    @classmethod
+    def _usd_market_cap(cls, market_data: Dict) -> float:
+        mcap = cls._safe_float(market_data.get("market_cap_usd"), default=-1.0)
+        if mcap >= 0.0:
+            return mcap
+        return cls._safe_float(market_data.get("market_cap"), default=0.0, min_val=0.0)
 
     def calculate_portfolio_allocation(self, region: Optional[str] = None) -> Dict:
         """Calculate USD-normalized allocation by region, sector, and actual holdings."""
@@ -111,11 +129,12 @@ class FinancialAnalysisAgent:
                     continue
 
                 mcap_usd = self._usd_market_cap(m)
-                pos_val = float(m.get("position_value_usd") or 0.0)
-                cost_basis = float(m.get("cost_basis_usd") or 0.0)
-                pnl_usd = float(m.get("unrealized_pnl_usd") or (pos_val - cost_basis))
+                pos_val = self._safe_float(m.get("position_value_usd"), min_val=0.0)
+                cost_basis = self._safe_float(m.get("cost_basis_usd"), min_val=0.0)
+                raw_pnl = self._safe_float(m.get("unrealized_pnl_usd"), default=math.nan)
+                pnl_usd = raw_pnl if math.isfinite(raw_pnl) else (pos_val - cost_basis)
                 sector = m.get("sector", "Unknown")
-                chg = float(m.get("change_percent") or 0.0)
+                chg = self._safe_float(m.get("change_percent"))
 
                 region_mcap += mcap_usd
                 region_pos_val += pos_val
@@ -141,10 +160,14 @@ class FinancialAnalysisAgent:
                         "currency": m.get("currency", "USD"),
                         "market_cap": round(mcap_usd, 2),
                         "market_cap_usd": round(mcap_usd, 2),
-                        "current_price": m.get("current_price", 0),
-                        "current_price_usd": m.get("current_price_usd", m.get("current_price", 0)),
+                        "current_price": self._safe_float(m.get("current_price"), min_val=0.0),
+                        "current_price_usd": self._safe_float(
+                            m.get("current_price_usd"),
+                            default=self._safe_float(m.get("current_price"), min_val=0.0),
+                            min_val=0.0,
+                        ),
                         "change_percent": chg,
-                        "volume": m.get("volume", 0),
+                        "volume": int(self._safe_float(m.get("volume"), min_val=0.0)),
                         "position_value_usd": round(pos_val, 2),
                         "cost_basis_usd": round(cost_basis, 2),
                         "unrealized_pnl_usd": round(pnl_usd, 2),
@@ -230,10 +253,10 @@ class FinancialAnalysisAgent:
         df = pd.DataFrame(series_map).sort_index()
         return df.dropna(how="all").fillna(0.0)
 
-    @staticmethod
-    def _compute_return_stats(port_daily: np.ndarray, risk_free_rate: float = 0.04) -> Dict:
+    @classmethod
+    def _compute_return_stats(cls, port_daily: np.ndarray, risk_free_rate: float = 0.04) -> Dict:
         """Compute annualized return/volatility, Sharpe, Sortino, drawdown, VaR, and cumulative curve."""
-        daily_rf = risk_free_rate / 252.0
+        daily_rf = cls._safe_float(risk_free_rate, default=0.04) / 252.0
         excess = port_daily - daily_rf
 
         daily_std = float(np.std(port_daily, ddof=1)) if len(port_daily) > 1 else 0.0
@@ -280,7 +303,7 @@ class FinancialAnalysisAgent:
             for symbol, m in region_data.get("market_data", {}).items():
                 if not isinstance(m, dict) or "error" in m:
                     continue
-                chg = float(m.get("change_percent") or 0.0)
+                chg = self._safe_float(m.get("change_percent"))
                 session_changes.append(chg)
                 raw_market_map[symbol] = m
                 stocks.append(
@@ -288,9 +311,9 @@ class FinancialAnalysisAgent:
                         "symbol": symbol,
                         "region": region_name,
                         "change": chg,
-                        "volume": m.get("volume", 0),
+                        "volume": int(self._safe_float(m.get("volume"), min_val=0.0)),
                         "market_cap": self._usd_market_cap(m),
-                        "position_value_usd": float(m.get("position_value_usd") or 0.0),
+                        "position_value_usd": self._safe_float(m.get("position_value_usd"), min_val=0.0),
                     }
                 )
 
@@ -304,7 +327,7 @@ class FinancialAnalysisAgent:
         if not returns_df.empty and len(returns_df) >= 10:
             # Weight portfolio by actual position_value_usd if available, else equal weight
             pos_vals = np.array(
-                [max(0.0, raw_market_map[col].get("position_value_usd") or 0.0) for col in returns_df.columns],
+                [self._safe_float(raw_market_map[col].get("position_value_usd"), min_val=0.0) for col in returns_df.columns],
                 dtype=float,
             )
             if pos_vals.sum() > 0:
@@ -395,8 +418,8 @@ class FinancialAnalysisAgent:
             for symbol, earnings in region_data.get("earnings_data", {}).items():
                 if not isinstance(earnings, dict) or "error" in earnings:
                     continue
-                earnings_growth = earnings.get("earnings_growth")
-                if not isinstance(earnings_growth, (int, float)):
+                earnings_growth = self._safe_float(earnings.get("earnings_growth"), default=math.nan)
+                if not math.isfinite(earnings_growth):
                     continue
 
                 growth_pct = float(earnings_growth) * 100.0
@@ -559,7 +582,7 @@ class FinancialAnalysisAgent:
                     {
                         "symbol": symbol,
                         "region": region_name,
-                        "position_value_usd": float(m.get("position_value_usd") or 0.0),
+                        "position_value_usd": self._safe_float(m.get("position_value_usd"), min_val=0.0),
                         "market_cap": self._usd_market_cap(m),
                     }
                 )
@@ -588,7 +611,10 @@ class FinancialAnalysisAgent:
         for r in present_regions:
             cols_idx = [i for i, sym in enumerate(returns_df.columns) if region_of[sym] == r]
             reg_vals = np.array(
-                [max(0.0, raw_market_map[returns_df.columns[i]].get("position_value_usd") or 0.0) for i in cols_idx],
+                [
+                    self._safe_float(raw_market_map[returns_df.columns[i]].get("position_value_usd"), min_val=0.0)
+                    for i in cols_idx
+                ],
                 dtype=float,
             )
             if reg_vals.sum() > 0:
@@ -643,14 +669,16 @@ class FinancialAnalysisAgent:
         """Compute HHI concentration on actual USD position values (or USD market caps)."""
         if not stocks:
             return 0.0, "Unknown"
-        pos_total = sum(max(0.0, s.get("position_value_usd", 0.0)) for s in stocks)
+        pos_vals = [self._safe_float(s.get("position_value_usd"), min_val=0.0) for s in stocks]
+        pos_total = sum(pos_vals)
         if pos_total > 0:
-            hhi = sum((max(0.0, s.get("position_value_usd", 0.0)) / pos_total) ** 2 for s in stocks)
+            hhi = sum((v / pos_total) ** 2 for v in pos_vals)
         else:
-            cap_total = sum(max(0.0, s.get("market_cap", 0.0)) for s in stocks)
+            cap_vals = [self._safe_float(s.get("market_cap"), min_val=0.0) for s in stocks]
+            cap_total = sum(cap_vals)
             if cap_total == 0:
                 return 0.0, "Unknown"
-            hhi = sum((max(0.0, s.get("market_cap", 0.0)) / cap_total) ** 2 for s in stocks)
+            hhi = sum((v / cap_total) ** 2 for v in cap_vals)
 
         if hhi < 0.15:
             return hhi, "Low (Diversified)"

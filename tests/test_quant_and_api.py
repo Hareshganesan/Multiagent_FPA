@@ -307,3 +307,63 @@ def test_holdings_validation_and_crud(tmp_path, monkeypatch):
     assert "2330.TW" not in r_del.json()["holdings"]
 
 
+def test_quant_sanitizes_nonfinite_null_and_bool_market_fields():
+    import json
+
+    data = _make_synthetic_api_data()
+    # Breakeven position with explicit 0.0 unrealized PnL must preserve 0.0, not NaN/fallback
+    data["regions"]["East Asia"]["market_data"]["TSM"]["unrealized_pnl_usd"] = 0.0
+    # Inject NaN, Inf, None, and bool fields in a noisy ticker
+    data["regions"]["East Asia"]["market_data"]["NOISY.HK"] = {
+        "current_price": float("nan"),
+        "current_price_usd": None,
+        "change_percent": float("inf"),
+        "currency": "HKD",
+        "market_cap": 2_000_000_000,
+        "market_cap_usd": float("nan"),
+        "sector": "Technology",
+        "volume": True,
+        "position_value_usd": None,
+        "cost_basis_usd": float("nan"),
+        "unrealized_pnl_usd": float("-inf"),
+    }
+    data["regions"]["East Asia"]["earnings_data"]["NOISY.HK"] = {
+        "company_name": "Noisy Corp",
+        "earnings_growth": float("nan"),
+    }
+    data["regions"]["East Asia"]["earnings_data"]["BOOL.HK"] = {
+        "company_name": "Bool Corp",
+        "earnings_growth": True,
+    }
+
+    analyst = FinancialAnalysisAgent(api_data=data, sentiment_data={})
+    brief = analyst.generate_morning_brief()
+
+    # Strict JSON serialization fails if any NaN/Inf leaked into allocation, risk, or earnings
+    serialized = json.dumps(brief, allow_nan=False)
+    assert serialized
+
+    alloc = brief["allocation"]
+    assert alloc["total_stocks"] == 3
+    assert alloc["total_market_cap"] == 1_377_000_000_000.0
+    assert alloc["total_portfolio_value_usd"] == 35_000.0
+
+    surprises = brief["earnings_surprises"]
+    analyzed_symbols = {
+        item["symbol"]
+        for bucket in ("beats", "misses", "in_line")
+        for item in surprises[bucket]
+    }
+    assert analyzed_symbols == {"TSM", "005930.KS"}
+
+    hhi, label = analyst._calculate_concentration_risk(
+        [
+            {"position_value_usd": None, "market_cap": 100.0},
+            {"position_value_usd": float("nan"), "market_cap": 100.0},
+        ]
+    )
+    assert hhi == 0.5
+    assert label == "High (Concentrated)"
+
+
+
