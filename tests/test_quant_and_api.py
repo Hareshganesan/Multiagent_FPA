@@ -366,4 +366,117 @@ def test_quant_sanitizes_nonfinite_null_and_bool_market_fields():
     assert label == "High (Concentrated)"
 
 
+def test_deterministic_debate_sanitizes_nonfinite_na_and_bool_inputs():
+    import json
+    from language_agent import run_deterministic_debate
+
+    noisy_stock = {
+        "region": "East Asia",
+        "sector": "Technology",
+        "earnings_growth": True,
+        "revenue_growth": "N/A",
+        "profit_margins": float("nan"),
+        "forward_pe": float("inf"),
+        "pe_ratio": None,
+        "change_percent": "N/A",
+        "unrealized_pnl_pct": float("nan"),
+        "position_value_usd": float("inf"),
+        "sentiment": "neutral",
+    }
+    noisy_summary = {
+        "total_portfolio_value_usd": None,
+        "annualized_volatility_pct": "N/A",
+        "hhi_score": float("nan"),
+    }
+
+    res = run_deterministic_debate(
+        "NOISY.HK",
+        noisy_stock,
+        [{"title": "Valid headline"}, None, {"title": ""}],
+        noisy_summary,
+    )
+
+    assert json.dumps(res, allow_nan=False)
+    assert res["symbol"] == "NOISY.HK"
+    assert res["action"] in {"ACCUMULATE", "HOLD", "TRIM"}
+    assert "nan" not in res["risk_verdict"].lower()
+    # Boolean True must not be treated as +100.0% earnings growth
+    assert "+100.0%" not in res["bull_case"]
+    assert res["citations"] == ["Valid headline"]
+
+
+def test_portfolio_and_debate_sanitize_nonfinite_snapshot_json(tmp_path, monkeypatch):
+    import json
+    import backend.main as backend_main
+
+    # Write a snapshot containing bare NaN / Infinity tokens (valid in Python json.dump)
+    market_payload = {
+        "timestamp": "2026-02-01T00:00:00",
+        "base_currency": "USD",
+        "regions": {
+            "East Asia": {
+                "market_data": {
+                    "NOISY.TW": {
+                        "company_name": "Noisy Semi",
+                        "current_price": 100.0,
+                        "current_price_usd": 3.1,
+                        "change_percent": float("nan"),
+                        "currency": "TWD",
+                        "market_cap": 1_000_000_000,
+                        "market_cap_usd": float("inf"),
+                        "position_value_usd": 5_000.0,
+                        "unrealized_pnl_pct": float("nan"),
+                    }
+                },
+                "earnings_data": {
+                    "NOISY.TW": {
+                        "earnings_growth": "N/A",
+                        "pe_ratio": float("nan"),
+                        "forward_pe": True,
+                    }
+                },
+            }
+        },
+    }
+    brief_payload = {
+        "timestamp": "2026-02-01T00:00:00",
+        "summary": {
+            "total_portfolio_value_usd": 5_000.0,
+            "annualized_volatility_pct": float("nan"),
+            "hhi_score": None,
+        },
+        "allocation": {},
+        "risk_metrics": {},
+        "earnings_surprises": {},
+        "sentiment_trends": {},
+    }
+
+    (tmp_path / "multi_region_results_20260201_000000.json").write_text(
+        json.dumps(market_payload), encoding="utf-8"
+    )
+    (tmp_path / "morning_brief_20260201_000000.json").write_text(
+        json.dumps(brief_payload), encoding="utf-8"
+    )
+
+    monkeypatch.setattr(backend_main, "AGENTS_DIR", tmp_path)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+
+    client = TestClient(app)
+    r_port = client.get("/api/portfolio")
+    assert r_port.status_code == 200
+    port_json = r_port.json()
+    assert len(port_json["stocks"]) == 1
+    assert port_json["stocks"][0]["change_percent"] is None
+    assert port_json["stocks"][0]["market_cap_usd"] is None
+    assert port_json["summary"]["annualized_volatility_pct"] is None
+
+    r_deb = client.post("/api/debate/NOISY.TW")
+    assert r_deb.status_code == 200
+    deb = r_deb.json()
+    assert deb["symbol"] == "NOISY.TW"
+    assert deb["mode"] == "deterministic_quant"
+    assert "nan" not in deb["risk_verdict"].lower()
+
+
+
 

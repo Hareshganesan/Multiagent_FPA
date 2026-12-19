@@ -44,13 +44,13 @@ app = FastAPI(
 )
 
 
-def _sanitize_nonfinite(obj: Any) -> Any:
+def _sanitize_nonfinite(obj: Any, *, stringify: bool = True) -> Any:
     if isinstance(obj, float) and not math.isfinite(obj):
-        return str(obj)
+        return str(obj) if stringify else None
     if isinstance(obj, dict):
-        return {k: _sanitize_nonfinite(v) for k, v in obj.items()}
+        return {k: _sanitize_nonfinite(v, stringify=stringify) for k, v in obj.items()}
     if isinstance(obj, list):
-        return [_sanitize_nonfinite(v) for v in obj]
+        return [_sanitize_nonfinite(v, stringify=stringify) for v in obj]
     return obj
 
 
@@ -112,7 +112,7 @@ def _load_json(path: Optional[Path]) -> Optional[Dict[str, Any]]:
     if not path or not path.exists():
         return None
     with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+        return _sanitize_nonfinite(json.load(f), stringify=False)
 
 
 def _get_retriever():
@@ -547,18 +547,24 @@ def run_stock_debate(symbol: str):
         try:
             lang = _get_language_agent()
             with in_agents_dir():
-                return lang.debate_stock(target["symbol"], target, articles, summary)
+                return _sanitize_nonfinite(
+                    lang.debate_stock(target["symbol"], target, articles, summary),
+                    stringify=False,
+                )
         except Exception as e:
             # Graceful fallback to deterministic quant debate if Gemini fails/rate-limits
             from language_agent import run_deterministic_debate
 
             res = run_deterministic_debate(target["symbol"], target, articles, summary)
             res["fallback_reason"] = str(e)
-            return res
+            return _sanitize_nonfinite(res, stringify=False)
 
     from language_agent import run_deterministic_debate
 
-    return run_deterministic_debate(target["symbol"], target, articles, summary)
+    return _sanitize_nonfinite(
+        run_deterministic_debate(target["symbol"], target, articles, summary),
+        stringify=False,
+    )
 
 
 @app.post("/api/rebalance/simulate")

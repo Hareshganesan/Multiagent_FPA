@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 import hashlib
 import json
 import logging
+import math
 import os
 from pathlib import Path
 import time
@@ -53,6 +54,25 @@ class RateLimiter:
         self.requests.append(time.time())
 
 
+def _finite_float(
+    value: object,
+    default: Optional[float] = None,
+    min_val: Optional[float] = None,
+) -> Optional[float]:
+    """Parse a finite float, rejecting None, bools, NaN/Inf, and non-numeric strings."""
+    if value is None or isinstance(value, bool):
+        return default
+    try:
+        num = float(value)
+    except (TypeError, ValueError):
+        return default
+    if not math.isfinite(num):
+        return default
+    if min_val is not None and num < min_val:
+        return min_val
+    return num
+
+
 def run_deterministic_debate(
     symbol: str,
     stock_data: Dict,
@@ -64,27 +84,36 @@ def run_deterministic_debate(
     grounded in actual FX-normalized fundamentals and news sentiment.
     Works with zero external API keys.
     """
-    eg = stock_data.get("earnings_growth")
-    rg = stock_data.get("revenue_growth")
-    pm = stock_data.get("profit_margins")
-    fwd_pe = stock_data.get("forward_pe")
-    pe = stock_data.get("pe_ratio")
-    chg = float(stock_data.get("change_percent") or 0.0)
-    pnl_pct = float(stock_data.get("unrealized_pnl_pct") or 0.0)
-    pos_val = float(stock_data.get("position_value_usd") or 0.0)
-    total_val = float(portfolio_summary.get("total_portfolio_value_usd") or 0.0)
+    eg = _finite_float(stock_data.get("earnings_growth"))
+    rg = _finite_float(stock_data.get("revenue_growth"))
+    pm = _finite_float(stock_data.get("profit_margins"))
+    fwd_pe = _finite_float(stock_data.get("forward_pe"))
+    pe = _finite_float(stock_data.get("pe_ratio"))
+    chg = _finite_float(stock_data.get("change_percent"), default=0.0) or 0.0
+    pnl_pct = _finite_float(stock_data.get("unrealized_pnl_pct"), default=0.0) or 0.0
+    pos_val = _finite_float(stock_data.get("position_value_usd"), default=0.0, min_val=0.0) or 0.0
+    total_val = (
+        _finite_float(portfolio_summary.get("total_portfolio_value_usd"), default=0.0, min_val=0.0)
+        or 0.0
+    )
+    ann_vol = (
+        _finite_float(portfolio_summary.get("annualized_volatility_pct"), default=0.0, min_val=0.0)
+        or 0.0
+    )
+    hhi_score = _finite_float(portfolio_summary.get("hhi_score"), default=0.0, min_val=0.0) or 0.0
     weight_pct = (pos_val / total_val * 100.0) if total_val > 0 else 0.0
     sent = str(stock_data.get("sentiment") or "neutral").lower()
+    safe_articles = [a for a in (articles or []) if isinstance(a, dict)]
 
     bull_points = []
-    if isinstance(eg, (int, float)) and eg > 0:
+    if eg is not None and eg > 0:
         bull_points.append(f"Earnings growth is +{eg * 100:.1f}% YoY.")
-    if isinstance(rg, (int, float)) and rg > 0:
+    if rg is not None and rg > 0:
         bull_points.append(f"Top-line revenue expanding +{rg * 100:.1f}%.")
-    if isinstance(pm, (int, float)) and pm > 0.15:
+    if pm is not None and pm > 0.15:
         bull_points.append(f"Healthy profit margin at {pm * 100:.1f}%.")
     if sent == "positive":
-        bull_points.append(f"News sentiment skews positive across {len(articles)} recent articles.")
+        bull_points.append(f"News sentiment skews positive across {len(safe_articles)} recent articles.")
     if pnl_pct > 10:
         bull_points.append(f"Position is profitable (+{pnl_pct:.1f}% unrealized gain).")
     if not bull_points:
@@ -95,11 +124,11 @@ def run_deterministic_debate(
     bear_points = []
     if chg < -1.5:
         bear_points.append(f"Session drawdown of {chg:.2f}% indicates short-term selling pressure.")
-    if isinstance(eg, (int, float)) and eg < 0:
+    if eg is not None and eg < 0:
         bear_points.append(f"Earnings contraction of {eg * 100:.1f}% weighs on momentum.")
-    if isinstance(fwd_pe, (int, float)) and fwd_pe > 30:
+    if fwd_pe is not None and fwd_pe > 30:
         bear_points.append(f"Elevated forward P/E multiple ({fwd_pe:.1f}x) leaves slim valuation margin.")
-    elif isinstance(pe, (int, float)) and pe > 35:
+    elif pe is not None and pe > 35:
         bear_points.append(f"Trailing P/E ({pe:.1f}x) trades at a growth premium.")
     if weight_pct > 25:
         bear_points.append(f"Single-name concentration is high at {weight_pct:.1f}% of USD portfolio.")
@@ -109,9 +138,9 @@ def run_deterministic_debate(
         bear_points.append("Exposed to cross-currency FX swings and regional semiconductor/macro cycles.")
 
     score = 50
-    if isinstance(eg, (int, float)):
+    if eg is not None:
         score += 15 if eg > 0.1 else (-12 if eg < -0.05 else 0)
-    if isinstance(rg, (int, float)):
+    if rg is not None:
         score += 10 if rg > 0.08 else (-8 if rg < 0 else 0)
     if sent == "positive":
         score += 10
@@ -132,8 +161,8 @@ def run_deterministic_debate(
 
     risk_verdict = (
         f"Portfolio weight is {weight_pct:.1f}% (${pos_val:,.0f} USD). "
-        f"Portfolio annualized vol is {portfolio_summary.get('annualized_volatility_pct', 0):.1f}% "
-        f"with HHI {portfolio_summary.get('hhi_score', 0):.3f}. "
+        f"Portfolio annualized vol is {ann_vol:.1f}% "
+        f"with HHI {hhi_score:.3f}. "
         f"Recommended stance: {action} (conviction {score}/100)."
     )
 
@@ -146,7 +175,7 @@ def run_deterministic_debate(
         "risk_verdict": risk_verdict,
         "conviction_score": score,
         "action": action,
-        "citations": [a.get("title", "") for a in articles[:3] if a.get("title")],
+        "citations": [a.get("title", "") for a in safe_articles[:3] if a.get("title")],
     }
 
 
